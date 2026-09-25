@@ -6,9 +6,13 @@ public class PlayerController : MonoBehaviour
 
     private Rigidbody rb;
     [SerializeField] private float moveSpeed;
-    [SerializeField] private float minMoveSpeed;
+    private float minMoveSpeedCurrent;
+    [SerializeField] private float minMoveSpeedDefault;
+    [SerializeField] private float minMoveSpeedLowered; // game feel, lowers slightly once player is moving.
     private Camera mainCamera;
     [SerializeField] private Animator animator;
+    [field: SerializeField] public CameraLockOn cameraLockOn { get; private set; }
+    [field: SerializeField] public UI_LockOnVisual lockOnUI { get; private set; }
 
     private void Awake()
     {
@@ -27,20 +31,34 @@ public class PlayerController : MonoBehaviour
 
     private void Update()
     {
+        SetAnimatorVariables();
+    }
+
+    private void FixedUpdate()
+    {
+        rb.angularVelocity = Vector3.zero;
         HandleMovement();
         HandleRotate();
-        SetAnimatorVariables();
     }
 
     private void HandleMovement()
     {
-        if (PlayerInputController.Instance.moveInputVector.magnitude > minMoveSpeed)
+        if (PlayerInputController.Instance.moveInputVector.magnitude > minMoveSpeedCurrent)
         {
             float cameraHeading = mainCamera.transform.eulerAngles.y;
             Quaternion controlRotation = Quaternion.Euler(0, cameraHeading, 0);
-            Vector3 RotatedMoveInputs = controlRotation * PlayerInputController.Instance.moveInputVector;
-            Vector3 motion = RotatedMoveInputs * moveSpeed * Time.deltaTime;
-            rb.linearVelocity += motion;
+            Vector3 rotatedMoveInputs = controlRotation * PlayerInputController.Instance.moveInputVector;
+            Vector3 targetVelocity = rotatedMoveInputs * moveSpeed;
+            targetVelocity.y = rb.linearVelocity.y;
+            rb.linearVelocity = targetVelocity;
+            minMoveSpeedCurrent = minMoveSpeedLowered;
+        }
+        else
+        {
+            Vector3 stoppedVelocity = Vector3.zero;
+            stoppedVelocity.y = rb.linearVelocity.y;
+            rb.linearVelocity = stoppedVelocity;
+            minMoveSpeedCurrent = minMoveSpeedDefault;
         }
 
         MatchAnimationSpeedWithMoveSpeed();
@@ -48,15 +66,33 @@ public class PlayerController : MonoBehaviour
 
     private void HandleRotate()
     {
+        if (cameraLockOn.isLockedOn)
+        {
+            Vector3 lookDir = cameraLockOn.lockOnTarget.position - transform.position;
+            lookDir.y = 0f;
+            if (lookDir.sqrMagnitude > 0.0001f)
+            {
+                Quaternion targetRot = Quaternion.LookRotation(lookDir, Vector3.up);
+                rb.MoveRotation(targetRot);
+            }
+            return;
+        }
+
         if (rb.linearVelocity.sqrMagnitude > 0.01f)
         {
-            transform.rotation = Quaternion.LookRotation(rb.linearVelocity);
+            Vector3 flatVel = rb.linearVelocity;
+            flatVel.y = 0f;
+            if (flatVel.sqrMagnitude > 0.0001f)
+            {
+                Quaternion targetRot = Quaternion.LookRotation(flatVel, Vector3.up);
+                rb.MoveRotation(targetRot);
+            }
         }
     }
 
     private void SetAnimatorVariables()
     {
-        if (PlayerInputController.Instance.moveInputVector.magnitude < minMoveSpeed)
+        if (PlayerInputController.Instance.moveInputVector.magnitude < minMoveSpeedCurrent)
         {
             animator.SetFloat("moveInputX", 0);
             animator.SetFloat("moveInputZ", 0);
@@ -71,9 +107,8 @@ public class PlayerController : MonoBehaviour
     private void MatchAnimationSpeedWithMoveSpeed()
     {
         AnimatorStateInfo stateInfo = animator.GetCurrentAnimatorStateInfo(0);
-        if (!stateInfo.IsName("Walk") || PlayerInputController.Instance.moveInputVector.magnitude < minMoveSpeed)
+        if (!stateInfo.IsName("Walk") || PlayerInputController.Instance.moveInputVector.magnitude < minMoveSpeedCurrent)
         {
-            print("Speed = " + animator.speed);
             animator.speed = 1;
             return;
         }
