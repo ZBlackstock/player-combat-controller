@@ -5,6 +5,7 @@ public class PlayerInputController : MonoBehaviour
 {
     public static PlayerInputController Instance { get; private set; }
     public Vector3 moveInputVector { get; private set; }
+    public float leftStickAngle { get; private set; }
     public Vector2 lookInputVector { get; private set; }
     public bool lockOn { get; private set; }
 
@@ -18,6 +19,18 @@ public class PlayerInputController : MonoBehaviour
         {
             Instance = this;
             DontDestroyOnLoad(gameObject);
+        }
+    }
+
+    private void Update()
+    {
+        if (moveInputVector.sqrMagnitude > 0.01f)
+        {
+            leftStickAngle = Mathf.Atan2(moveInputVector.x, moveInputVector.z) * Mathf.Rad2Deg;
+        }
+        else
+        {
+            leftStickAngle = 0f;
         }
     }
 

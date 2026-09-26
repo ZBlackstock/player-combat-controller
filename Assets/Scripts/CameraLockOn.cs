@@ -94,6 +94,7 @@ public class CameraLockOn : MonoBehaviour
         }
     }
 
+
     private IEnumerator LockOnToTargetSequence()
     {
         if (PlayerController.Instance == null)

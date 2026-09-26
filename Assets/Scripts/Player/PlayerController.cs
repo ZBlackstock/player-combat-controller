@@ -47,11 +47,12 @@ public class PlayerController : MonoBehaviour
         {
             float cameraHeading = mainCamera.transform.eulerAngles.y;
             Quaternion controlRotation = Quaternion.Euler(0, cameraHeading, 0);
-            Vector3 rotatedMoveInputs = controlRotation * PlayerInputController.Instance.moveInputVector;
-            Vector3 targetVelocity = rotatedMoveInputs * moveSpeed;
+            Vector3 leftStickInputRelative = controlRotation * PlayerInputController.Instance.moveInputVector;
+            Vector3 targetVelocity = leftStickInputRelative * moveSpeed;
             targetVelocity.y = rb.linearVelocity.y;
             rb.linearVelocity = targetVelocity;
             minMoveSpeedCurrent = minMoveSpeedLowered;
+            //  print("Rotation = " + leftStickInputRelative + ". Rotation raw = "+ controlRotation.eulerAngles);
         }
         else
         {
@@ -92,15 +93,19 @@ public class PlayerController : MonoBehaviour
 
     private void SetAnimatorVariables()
     {
+        animator.SetBool("isLockedOn", cameraLockOn.isLockedOn);
+
         if (PlayerInputController.Instance.moveInputVector.magnitude < minMoveSpeedCurrent)
         {
             animator.SetFloat("moveInputX", 0);
             animator.SetFloat("moveInputZ", 0);
+            animator.SetFloat("leftStickAngle", 0);
             animator.SetFloat("moveInputMagnitude", 0);
             return;
         }
         animator.SetFloat("moveInputX", PlayerInputController.Instance.moveInputVector.x);
         animator.SetFloat("moveInputZ", PlayerInputController.Instance.moveInputVector.z);
+        animator.SetFloat("leftStickAngle", PlayerInputController.Instance.leftStickAngle);
         animator.SetFloat("moveInputMagnitude", PlayerInputController.Instance.moveInputVector.magnitude);
     }
 
