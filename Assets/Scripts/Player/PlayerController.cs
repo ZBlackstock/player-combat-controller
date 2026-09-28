@@ -117,6 +117,18 @@ public class PlayerController : MonoBehaviour
             animator.speed = 1;
             return;
         }
-        animator.speed = PlayerInputController.Instance.moveInputVector.magnitude;
+        if (IsInCombat())
+        {
+            animator.speed = Mathf.Clamp(PlayerInputController.Instance.moveInputVector.magnitude /2, 0, 1);
+        }
+        else
+        {
+            animator.speed = PlayerInputController.Instance.moveInputVector.magnitude;
+        }
+    }
+
+    private bool IsInCombat()
+    {
+        return cameraLockOn.isLockedOn;
     }
 }
