@@ -9,7 +9,7 @@ public class DontKillMe : MonoBehaviour
 
     private void Awake()
     {    
-        DontKillMe[] numOfScripts = FindObjectsOfType<DontKillMe>();
+        DontKillMe[] numOfScripts = FindObjectsByType<DontKillMe>(sortMode: FindObjectsSortMode.None);
         List<GameObject> objectsWithSameName = new List<GameObject>();
 
         foreach (DontKillMe script in numOfScripts)

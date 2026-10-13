@@ -1805,12 +1805,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 37ba5577b32a89542858986db5d681a3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
-  moveSpeed: 8
+  jogSpeed: 7
+  runSpeed: 12
   minMoveSpeedDefault: 0.3
   minMoveSpeedLowered: 0.2
   animator: {fileID: 2067330729}
   <cameraLockOn>k__BackingField: {fileID: 388852681}
   <lockOnUI>k__BackingField: {fileID: 621517939}
+  turnSpeed: 50
 --- !u!4 &1339617171 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6502182839619065283, guid: 2ca949083aa946e4db5b21466dcb428c, type: 3}

@@ -5,7 +5,9 @@ public class PlayerController : MonoBehaviour
     public static PlayerController Instance { get; private set; }
 
     private Rigidbody rb;
-    [SerializeField] private float moveSpeed;
+    private float currentMoveSpeed;
+    [SerializeField] private float jogSpeed;
+    [SerializeField] private float runSpeed;
     private float minMoveSpeedCurrent;
     [SerializeField] private float minMoveSpeedDefault;
     [SerializeField] private float minMoveSpeedLowered; // game feel, lowers slightly once player is moving.
@@ -13,6 +15,8 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private Animator animator;
     [field: SerializeField] public CameraLockOn cameraLockOn { get; private set; }
     [field: SerializeField] public UI_LockOnVisual lockOnUI { get; private set; }
+    private bool runToggled;
+    [SerializeField] private float turnSpeed = 10f;
 
     private void Awake()
     {
@@ -28,10 +32,15 @@ public class PlayerController : MonoBehaviour
         rb = GetComponent<Rigidbody>();
         mainCamera = FindFirstObjectByType<Camera>();
     }
+    private void Start()
+    {
+        currentMoveSpeed = jogSpeed;
+    }
 
     private void Update()
     {
         SetAnimatorVariables();
+        HandleRun();
     }
 
     private void FixedUpdate()
@@ -48,11 +57,10 @@ public class PlayerController : MonoBehaviour
             float cameraHeading = mainCamera.transform.eulerAngles.y;
             Quaternion controlRotation = Quaternion.Euler(0, cameraHeading, 0);
             Vector3 leftStickInputRelative = controlRotation * PlayerInputController.Instance.moveInputVector;
-            Vector3 targetVelocity = leftStickInputRelative * moveSpeed;
+            Vector3 targetVelocity = leftStickInputRelative * currentMoveSpeed;
             targetVelocity.y = rb.linearVelocity.y;
             rb.linearVelocity = targetVelocity;
             minMoveSpeedCurrent = minMoveSpeedLowered;
-            //  print("Rotation = " + leftStickInputRelative + ". Rotation raw = "+ controlRotation.eulerAngles);
         }
         else
         {
@@ -65,20 +73,44 @@ public class PlayerController : MonoBehaviour
         MatchAnimationSpeedWithMoveSpeed();
     }
 
+    private void HandleRun()
+    {
+        if(PlayerInputController.Instance.moveInputVector.magnitude < minMoveSpeedCurrent)
+        {
+            runToggled = false;
+            currentMoveSpeed = jogSpeed;
+        }
+        else
+        {
+            if (PlayerInputController.Instance.run)
+            {
+                runToggled = !runToggled;
+                currentMoveSpeed = runToggled ? runSpeed : jogSpeed;
+            }
+        }
+    }
+
     private void HandleRotate()
     {
         if (cameraLockOn.isLockedOn)
-        {
+        {           
             Vector3 lookDir = cameraLockOn.lockOnTarget.position - transform.position;
             lookDir.y = 0f;
             if (lookDir.sqrMagnitude > 0.0001f)
             {
                 Quaternion targetRot = Quaternion.LookRotation(lookDir, Vector3.up);
-                rb.MoveRotation(targetRot);
+                if (!runToggled)
+                {
+                    rb.MoveRotation(targetRot);
+                }
             }
-            return;
+            if (!runToggled)
+            {
+                return;
+            }
         }
 
+        // Not locked on
         if (rb.linearVelocity.sqrMagnitude > 0.01f)
         {
             Vector3 flatVel = rb.linearVelocity;
@@ -86,7 +118,7 @@ public class PlayerController : MonoBehaviour
             if (flatVel.sqrMagnitude > 0.0001f)
             {
                 Quaternion targetRot = Quaternion.LookRotation(flatVel, Vector3.up);
-                rb.MoveRotation(targetRot);
+                rb.MoveRotation(Quaternion.RotateTowards(rb.rotation, targetRot, turnSpeed));
             }
         }
     }
@@ -94,7 +126,9 @@ public class PlayerController : MonoBehaviour
     private void SetAnimatorVariables()
     {
         animator.SetBool("isLockedOn", cameraLockOn.isLockedOn);
+        animator.SetBool("run", runToggled);
 
+        // Not moving check
         if (PlayerInputController.Instance.moveInputVector.magnitude < minMoveSpeedCurrent)
         {
             animator.SetFloat("moveInputX", 0);

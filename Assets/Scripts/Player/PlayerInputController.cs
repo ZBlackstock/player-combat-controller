@@ -8,6 +8,7 @@ public class PlayerInputController : MonoBehaviour
     public float leftStickAngle { get; private set; }
     public Vector2 lookInputVector { get; private set; }
     public bool lockOn { get; private set; }
+    public bool run { get; private set; }
 
     private void Awake()
     {
@@ -50,8 +51,14 @@ public class PlayerInputController : MonoBehaviour
         lockOn = inputValue.isPressed;
     }
 
+    private void OnRun(InputValue inputValue)
+    {
+        run = inputValue.isPressed;
+    }
+
     private void LateUpdate()
     {
         lockOn = false;
+        run = false;
     }
 }
