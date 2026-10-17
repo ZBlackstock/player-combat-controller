@@ -12,7 +12,7 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float minMoveSpeedDefault;
     [SerializeField] private float minMoveSpeedLowered; // game feel, lowers slightly once player is moving.
     private Camera mainCamera;
-    [SerializeField] private Animator animator;
+    [field:SerializeField] public Animator animator { get; private set; }
     [field: SerializeField] public CameraLockOn cameraLockOn { get; private set; }
     [field: SerializeField] public UI_LockOnVisual lockOnUI { get; private set; }
     private bool runToggled;
