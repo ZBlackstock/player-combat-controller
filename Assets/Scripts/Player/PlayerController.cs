@@ -12,11 +12,12 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float minMoveSpeedDefault;
     [SerializeField] private float minMoveSpeedLowered; // game feel, lowers slightly once player is moving.
     private Camera mainCamera;
-    [field:SerializeField] public Animator animator { get; private set; }
+    [field: SerializeField] public Animator animator { get; private set; }
     [field: SerializeField] public CameraLockOn cameraLockOn { get; private set; }
     [field: SerializeField] public UI_LockOnVisual lockOnUI { get; private set; }
     private bool runToggled;
     [SerializeField] private float turnSpeed = 10f;
+    [SerializeField] private PlayerAttack playerAttack;
 
     private void Awake()
     {
@@ -32,6 +33,7 @@ public class PlayerController : MonoBehaviour
         rb = GetComponent<Rigidbody>();
         mainCamera = FindFirstObjectByType<Camera>();
     }
+
     private void Start()
     {
         currentMoveSpeed = jogSpeed;
@@ -52,6 +54,11 @@ public class PlayerController : MonoBehaviour
 
     private void HandleMovement()
     {
+        if (playerAttack.isAttacking)
+        {
+            return;
+        }
+
         if (PlayerInputController.Instance.moveInputVector.magnitude > minMoveSpeedCurrent)
         {
             float cameraHeading = mainCamera.transform.eulerAngles.y;
@@ -75,7 +82,7 @@ public class PlayerController : MonoBehaviour
 
     private void HandleRun()
     {
-        if(PlayerInputController.Instance.moveInputVector.magnitude < minMoveSpeedCurrent)
+        if (PlayerInputController.Instance.moveInputVector.magnitude < minMoveSpeedCurrent)
         {
             runToggled = false;
             currentMoveSpeed = jogSpeed;
@@ -93,7 +100,7 @@ public class PlayerController : MonoBehaviour
     private void HandleRotate()
     {
         if (cameraLockOn.isLockedOn)
-        {           
+        {
             Vector3 lookDir = cameraLockOn.lockOnTarget.position - transform.position;
             lookDir.y = 0f;
             if (lookDir.sqrMagnitude > 0.0001f)
@@ -153,7 +160,7 @@ public class PlayerController : MonoBehaviour
         }
         if (IsInCombat())
         {
-            animator.speed = Mathf.Clamp(PlayerInputController.Instance.moveInputVector.magnitude /2, 0, 1);
+            animator.speed = Mathf.Clamp(PlayerInputController.Instance.moveInputVector.magnitude / 2, 0, 1);
         }
         else
         {

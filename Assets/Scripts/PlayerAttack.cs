@@ -4,13 +4,14 @@ public class PlayerAttack : MonoBehaviour
 {
     private AnimatorStateInfo animatorStateInfo;
     private AnimatorClipInfo[] animatorClipInfo;
-    private bool isAttacking;
+    public bool isAttacking { get; private set; }
 
     void Update()
     {
-        if (PlayerInputController.Instance.attack && !isAttacking)
+        if (!isAttacking)
         {
-            PlayerController.Instance.animator.SetTrigger("attack");
+            PlayerController.Instance.animator.SetBool("attackRight", PlayerInputController.Instance.attackRight);
+            PlayerController.Instance.animator.SetBool("attackLeft", PlayerInputController.Instance.attackLeft);
         }
         SetAnimatorVariables();
     }
@@ -25,7 +26,7 @@ public class PlayerAttack : MonoBehaviour
             return;
         }
 
-        isAttacking = animatorClipInfo[0].clip.name.Contains("Attack") && animatorStateInfo.normalizedTime < 0.95f;
+        isAttacking = animatorClipInfo[0].clip.name.Contains("ttack") && animatorStateInfo.normalizedTime < 0.95f;
         PlayerController.Instance.animator.SetBool("isAttacking", isAttacking);
     }
 }

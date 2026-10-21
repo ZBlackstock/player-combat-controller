@@ -9,7 +9,8 @@ public class PlayerInputController : MonoBehaviour
     public Vector2 lookInputVector { get; private set; }
     public bool lockOn { get; private set; }
     public bool run { get; private set; }
-    public bool attack { get; private set; }
+    public bool attackRight { get; private set; }
+    public bool attackLeft { get; private set; }
 
     private void Awake()
     {
@@ -57,15 +58,21 @@ public class PlayerInputController : MonoBehaviour
         run = inputValue.isPressed;
     }
 
-    private void OnAttack(InputValue inputValue)
+    private void OnAttackRight(InputValue inputValue)
     {
-        attack = inputValue.isPressed;
+        attackRight = inputValue.isPressed;
+    }
+
+    private void OnAttackLeft(InputValue inputValue)
+    {
+        attackLeft = inputValue.isPressed;
     }
 
     private void LateUpdate()
     {
         lockOn = false;
         run = false;
-        attack = false;
+        attackRight = false;
+        attackLeft = false;
     }
 }

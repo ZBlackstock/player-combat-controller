@@ -269,7 +269,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 500128334}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 7.57, y: -40.039, z: -23.405}
 --- !u!1 &330585543
 GameObject:
   m_ObjectHideFlags: 0
@@ -631,7 +631,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5866666021909216657, guid: 2ca949083aa946e4db5b21466dcb428c, type: 3}
       propertyPath: m_ApplyRootMotion
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -649,6 +649,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 2ca949083aa946e4db5b21466dcb428c, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2067330728}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 2ca949083aa946e4db5b21466dcb428c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2067330730}
   m_SourcePrefab: {fileID: 100100000, guid: 2ca949083aa946e4db5b21466dcb428c, type: 3}
 --- !u!4 &358207622 stripped
 Transform:
@@ -1817,6 +1820,7 @@ MonoBehaviour:
   <cameraLockOn>k__BackingField: {fileID: 388852681}
   <lockOnUI>k__BackingField: {fileID: 621517939}
   turnSpeed: 50
+  playerAttack: {fileID: 1324647829}
 --- !u!114 &1324647829
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2950,6 +2954,20 @@ Animator:
   m_CorrespondingSourceObject: {fileID: 5866666021909216657, guid: 2ca949083aa946e4db5b21466dcb428c, type: 3}
   m_PrefabInstance: {fileID: 358207621}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &2067330730
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2067330725}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ff8344cf33074154797166f01c760aab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  target: {fileID: 1324647823}
+  totalMoved: {x: 0, y: 0, z: 0}
 --- !u!4 &2089909176 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1852576806548013000, guid: 2ca949083aa946e4db5b21466dcb428c, type: 3}
