@@ -1833,6 +1833,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d8af96ffa253ad34396e991a1a17cd38, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  attackInputRememberTime: 1
+  attackInputs: []
 --- !u!4 &1339617171 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6502182839619065283, guid: 2ca949083aa946e4db5b21466dcb428c, type: 3}

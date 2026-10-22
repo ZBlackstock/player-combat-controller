@@ -1,18 +1,29 @@
 using UnityEngine;
+using System.Collections.Generic;
 
 public class PlayerAttack : MonoBehaviour
 {
     private AnimatorStateInfo animatorStateInfo;
     private AnimatorClipInfo[] animatorClipInfo;
     public bool isAttacking { get; private set; }
+    [SerializeField] private float attackInputRememberTime = 1f;
+    [SerializeField] private List<AttackInput> attackInputs = new List<AttackInput>();
+    private AttackInput nextAttack = null;
+
+    private void Start()
+    {
+        AttackInput attackRight = new AttackInput("attackRight");
+        AttackInput attackLeft = new AttackInput("attackLeft");
+        attackInputs.Add(attackRight);
+        attackInputs.Add(attackLeft);
+    }
 
     void Update()
     {
-        if (!isAttacking)
-        {
-            PlayerController.Instance.animator.SetBool("attackRight", PlayerInputController.Instance.attackRight);
-            PlayerController.Instance.animator.SetBool("attackLeft", PlayerInputController.Instance.attackLeft);
-        }
+        DecrementTimers();
+
+        CheckInputs();
+        AssignNextAttack();
         SetAnimatorVariables();
     }
 
@@ -29,4 +40,98 @@ public class PlayerAttack : MonoBehaviour
         isAttacking = animatorClipInfo[0].clip.name.Contains("ttack") && animatorStateInfo.normalizedTime < 0.95f;
         PlayerController.Instance.animator.SetBool("isAttacking", isAttacking);
     }
+
+    private void CheckInputs()
+    {
+        if (PlayerInputController.Instance.attackRight)
+        {
+            attackInputs[0].inputRememberTimer = attackInputRememberTime; // hardcoded index for now, should change
+        }
+        else if (PlayerInputController.Instance.attackLeft)
+        {
+            attackInputs[1].inputRememberTimer = attackInputRememberTime;
+        }
+    }
+
+    // Handles queue of upcoming attacks
+    private void AssignNextAttack()
+    {
+        if (!isAttacking) // can the player attack?
+        {
+            for (int i = 0; i < attackInputs.Count; i++) // Now figure out what attack to do
+            {
+                if (attackInputs[i].inputRememberTimer > 0)
+                {
+                    if (attackInputs[i] == nextAttack)
+                    {
+                        continue;
+                    }
+                    else if (nextAttack == null || nextAttack.inputRememberTimer > attackInputs[i].inputRememberTimer)
+                    {
+                        nextAttack = attackInputs[i]; // reassign to closest upcoming attack (smaller the number, higher the priority in queue)
+                    }
+                }
+            }
+
+            for (int i = 0; i < attackInputs.Count; i++) // Set attack animation bools
+            {
+                if (nextAttack == null)
+                {
+                    break;
+                }
+                else
+                {
+                    if (attackInputs[i] == nextAttack)
+                    {
+                        PlayerController.Instance.animator.SetBool(attackInputs[i].animatorBoolName, true);
+                        attackInputs[i].inputRememberTimer = -1;
+                        nextAttack = null;
+                    }
+                    else
+                    {
+                        PlayerController.Instance.animator.SetBool(attackInputs[i].animatorBoolName, false);
+                    }
+                }
+            }
+        }
+        else
+        {
+            for (int i = 0; i < attackInputs.Count; i++) // Set attack animation bools
+            {
+                PlayerController.Instance.animator.SetBool(attackInputs[i].animatorBoolName, false);
+            }
+        }
+    }
+
+    private void DecrementTimers()
+    {
+        for (int i = 0; i < attackInputs.Count; i++)
+        {
+            if (attackInputs[i].inputRememberTimer > 0)
+            {
+                attackInputs[i].inputRememberTimer -= Time.deltaTime;
+            }
+            else if (attackInputs[i].inputRememberTimer == -1)
+            {
+                continue;
+            }
+            else
+            {
+                attackInputs[i].inputRememberTimer = -1;
+            }
+        }
+    }
 }
+
+[System.Serializable]
+public class AttackInput
+{
+    public string animatorBoolName;
+    public float inputRememberTimer;
+
+    public AttackInput(string animatorBoolName)
+    {
+        this.animatorBoolName = animatorBoolName;
+    }
+}
+
