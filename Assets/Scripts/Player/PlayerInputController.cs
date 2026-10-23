@@ -11,6 +11,7 @@ public class PlayerInputController : MonoBehaviour
     public bool run { get; private set; }
     public bool attackRight { get; private set; }
     public bool attackLeft { get; private set; }
+    public bool attackUp { get; private set; }
 
     private void Awake()
     {
@@ -68,11 +69,17 @@ public class PlayerInputController : MonoBehaviour
         attackLeft = inputValue.isPressed;
     }
 
+    private void OnAttackUp(InputValue inputValue)
+    {
+        attackUp = inputValue.isPressed;
+    }
+
     private void LateUpdate()
     {
         lockOn = false;
         run = false;
         attackRight = false;
         attackLeft = false;
+        attackUp = false;
     }
 }

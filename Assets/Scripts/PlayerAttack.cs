@@ -14,8 +14,10 @@ public class PlayerAttack : MonoBehaviour
     {
         AttackInput attackRight = new AttackInput("attackRight");
         AttackInput attackLeft = new AttackInput("attackLeft");
+        AttackInput attackUp = new AttackInput("attackUp");
         attackInputs.Add(attackRight);
         attackInputs.Add(attackLeft);
+        attackInputs.Add(attackUp);
     }
 
     void Update()
@@ -50,6 +52,10 @@ public class PlayerAttack : MonoBehaviour
         else if (PlayerInputController.Instance.attackLeft)
         {
             attackInputs[1].inputRememberTimer = attackInputRememberTime;
+        }
+        else if (PlayerInputController.Instance.attackUp)
+        {
+            attackInputs[2].inputRememberTimer = attackInputRememberTime;
         }
     }
 
