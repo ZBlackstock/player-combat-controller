@@ -15,9 +15,11 @@ public class PlayerAttack : MonoBehaviour
         AttackInput attackRight = new AttackInput("attackRight");
         AttackInput attackLeft = new AttackInput("attackLeft");
         AttackInput attackUp = new AttackInput("attackUp");
+        AttackInput attackDown = new AttackInput("attackDown");
         attackInputs.Add(attackRight);
         attackInputs.Add(attackLeft);
         attackInputs.Add(attackUp);
+        attackInputs.Add(attackDown);
     }
 
     void Update()
@@ -39,7 +41,7 @@ public class PlayerAttack : MonoBehaviour
             return;
         }
 
-        isAttacking = animatorClipInfo[0].clip.name.Contains("ttack") && animatorStateInfo.normalizedTime < 0.95f;
+        isAttacking = animatorClipInfo[0].clip.name.Contains("ttack") && animatorStateInfo.normalizedTime < 0.8f;
         PlayerController.Instance.animator.SetBool("isAttacking", isAttacking);
     }
 
@@ -56,6 +58,10 @@ public class PlayerAttack : MonoBehaviour
         else if (PlayerInputController.Instance.attackUp)
         {
             attackInputs[2].inputRememberTimer = attackInputRememberTime;
+        }
+        else if (PlayerInputController.Instance.attackDown)
+        {
+            attackInputs[3].inputRememberTimer = attackInputRememberTime;
         }
     }
 
