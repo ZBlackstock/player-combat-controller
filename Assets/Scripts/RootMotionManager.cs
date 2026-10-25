@@ -4,7 +4,6 @@ using UnityEngine;
 public class RootMotionManager : MonoBehaviour
 {
     [SerializeField] Transform target;
-    [SerializeField] Vector3 totalMoved; // debug only
 
     Animator animator;
     Rigidbody rb;
@@ -20,7 +19,6 @@ public class RootMotionManager : MonoBehaviour
 
     void OnAnimatorMove()
     {
-        totalMoved += animator.deltaPosition;
         pendingDelta += animator.deltaPosition;
         pendingRot = animator.deltaRotation * pendingRot;
     }

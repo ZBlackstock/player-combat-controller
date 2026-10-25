@@ -4,7 +4,7 @@ public class PlayerController : MonoBehaviour
 {
     public static PlayerController Instance { get; private set; }
 
-    private Rigidbody rb;
+    public Rigidbody rb;
     private float currentMoveSpeed;
     [SerializeField] private float jogSpeed;
     [SerializeField] private float runSpeed;

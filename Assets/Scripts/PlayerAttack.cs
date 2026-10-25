@@ -9,6 +9,7 @@ public class PlayerAttack : MonoBehaviour
     [SerializeField] private float attackInputRememberTime = 1f;
     [SerializeField] private List<AttackInput> attackInputs = new List<AttackInput>();
     private AttackInput nextAttack = null;
+    [SerializeField] private PlayerAttackCollision playerAttackCollision;
 
     private void Start()
     {
@@ -25,7 +26,6 @@ public class PlayerAttack : MonoBehaviour
     void Update()
     {
         DecrementTimers();
-
         CheckInputs();
         AssignNextAttack();
         SetAnimatorVariables();
@@ -43,6 +43,10 @@ public class PlayerAttack : MonoBehaviour
 
         isAttacking = animatorClipInfo[0].clip.name.Contains("ttack") && animatorStateInfo.normalizedTime < 0.8f;
         PlayerController.Instance.animator.SetBool("isAttacking", isAttacking);
+        if (isAttacking == false && !playerAttackCollision.IsDisregardListEmpty())
+        {
+            playerAttackCollision.ClearDisregardList();
+        }
     }
 
     private void CheckInputs()
