@@ -668,12 +668,7 @@ PrefabInstance:
       objectReference: {fileID: 9100000, guid: daffdf0546d104c4988672011fb24c56, type: 2}
     - target: {fileID: 5866666021909216657, guid: 2ca949083aa946e4db5b21466dcb428c, type: 3}
       propertyPath: m_WarningMessage
-      value: "\nBinding warning: Some generic clip(s) animate transforms that are
-        already bound by a Humanoid avatar. These transforms can only be changed
-        by Humanoid clips.\n\tTransform 'mixamorig:LeftFoot'\n\tTransform 'mixamorig:RightArm'\n\tTransform
-        'mixamorig:LeftLeg'\n\tTransform 'mixamorig:RightFoot'\n\tTransform 'mixamorig:Head'\n\tTransform
-        'mixamorig:LeftUpLeg'\n\tTransform 'mixamorig:LeftArm'\n\tTransform 'mixamorig:RightHand'\n\tTransform
-        'mixamorig:RightLeg'\n\tTransform 'mixamorig:LeftForeArm'\n\tand more ..."
+      value: 
       objectReference: {fileID: 0}
     - target: {fileID: 5866666021909216657, guid: 2ca949083aa946e4db5b21466dcb428c, type: 3}
       propertyPath: m_ApplyRootMotion
@@ -2764,7 +2759,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 37ba5577b32a89542858986db5d681a3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
-  rb: {fileID: 0}
+  rb: {fileID: 1324647826}
   jogSpeed: 7
   runSpeed: 12
   minMoveSpeedDefault: 0.3

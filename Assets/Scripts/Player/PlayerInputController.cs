@@ -13,10 +13,11 @@ public class PlayerInputController : MonoBehaviour
     public bool attackLeft { get; private set; }
     public bool attackUp { get; private set; }
     public bool attackDown { get; private set; }
+    public bool roll { get; private set; }
 
     private void Awake()
     {
-        if(Instance!=null && Instance != this)
+        if (Instance != null && Instance != this)
         {
             Destroy(this);
         }
@@ -80,6 +81,11 @@ public class PlayerInputController : MonoBehaviour
         attackDown = inputValue.isPressed;
     }
 
+    private void OnRoll(InputValue inputValue)
+    {
+        roll = inputValue.isPressed;
+    }
+
     private void LateUpdate()
     {
         lockOn = false;
@@ -88,5 +94,6 @@ public class PlayerInputController : MonoBehaviour
         attackLeft = false;
         attackUp = false;
         attackDown = false;
+        roll = false;
     }
 }

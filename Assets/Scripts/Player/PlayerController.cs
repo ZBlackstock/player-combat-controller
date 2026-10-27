@@ -19,6 +19,9 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float turnSpeed = 10f;
     [SerializeField] private PlayerAttack playerAttack;
 
+    public AnimatorStateInfo animatorStateInfo { get; private set; }
+    public AnimatorClipInfo[] animatorClipInfo { get; private set; }
+
     private void Awake()
     {
         if (Instance != null && Instance != this)
@@ -106,12 +109,12 @@ public class PlayerController : MonoBehaviour
             if (lookDir.sqrMagnitude > 0.0001f)
             {
                 Quaternion targetRot = Quaternion.LookRotation(lookDir, Vector3.up);
-                if (!runToggled)
+                if (!runToggled && !IsRolling())
                 {
                     rb.MoveRotation(targetRot);
                 }
             }
-            if (!runToggled)
+            if (!runToggled && !IsRolling())
             {
                 return;
             }
@@ -132,8 +135,12 @@ public class PlayerController : MonoBehaviour
 
     private void SetAnimatorVariables()
     {
+        animatorClipInfo = animator.GetCurrentAnimatorClipInfo(0);
+        animatorStateInfo = animator.GetCurrentAnimatorStateInfo(0);
+
         animator.SetBool("isLockedOn", cameraLockOn.isLockedOn);
         animator.SetBool("run", runToggled);
+        animator.SetBool("roll", IsRolling());
 
         // Not moving check
         if (PlayerInputController.Instance.moveInputVector.magnitude < minMoveSpeedCurrent)
@@ -144,10 +151,20 @@ public class PlayerController : MonoBehaviour
             animator.SetFloat("moveInputMagnitude", 0);
             return;
         }
+
         animator.SetFloat("moveInputX", PlayerInputController.Instance.moveInputVector.x);
         animator.SetFloat("moveInputZ", PlayerInputController.Instance.moveInputVector.z);
         animator.SetFloat("leftStickAngle", PlayerInputController.Instance.leftStickAngle);
         animator.SetFloat("moveInputMagnitude", PlayerInputController.Instance.moveInputVector.magnitude);
+    }
+
+    public bool IsRolling()
+    {
+        if (animatorClipInfo.Length == 0)
+        {
+            return false;
+        }
+        return PlayerInputController.Instance.roll || animatorClipInfo[0].clip.name.Contains("Roll") && animatorStateInfo.normalizedTime < 0.8f;
     }
 
     private void MatchAnimationSpeedWithMoveSpeed()

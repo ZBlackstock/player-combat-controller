@@ -3,8 +3,6 @@ using System.Collections.Generic;
 
 public class PlayerAttack : MonoBehaviour
 {
-    private AnimatorStateInfo animatorStateInfo;
-    private AnimatorClipInfo[] animatorClipInfo;
     public bool isAttacking { get; private set; }
     [SerializeField] private float attackInputRememberTime = 1f;
     [SerializeField] private List<AttackInput> attackInputs = new List<AttackInput>();
@@ -33,15 +31,12 @@ public class PlayerAttack : MonoBehaviour
 
     private void SetAnimatorVariables()
     {
-        animatorClipInfo = PlayerController.Instance.animator.GetCurrentAnimatorClipInfo(0);
-        animatorStateInfo = PlayerController.Instance.animator.GetCurrentAnimatorStateInfo(0);
-
-        if (animatorClipInfo.Length == 0)
+        if (PlayerController.Instance.animatorClipInfo.Length == 0)
         {
             return;
         }
 
-        isAttacking = animatorClipInfo[0].clip.name.Contains("ttack") && animatorStateInfo.normalizedTime < 0.8f;
+        isAttacking = PlayerController.Instance.animatorClipInfo[0].clip.name.Contains("ttack") && PlayerController.Instance.animatorStateInfo.normalizedTime < 0.8f;
         PlayerController.Instance.animator.SetBool("isAttacking", isAttacking);
         if (isAttacking == false && !playerAttackCollision.IsDisregardListEmpty())
         {
