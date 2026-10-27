@@ -57,7 +57,7 @@ public class PlayerController : MonoBehaviour
 
     private void HandleMovement()
     {
-        if (playerAttack.isAttacking)
+        if (playerAttack.isAttacking || IsRolling())
         {
             return;
         }
@@ -119,7 +119,6 @@ public class PlayerController : MonoBehaviour
                 return;
             }
         }
-
         // Not locked on
         if (rb.linearVelocity.sqrMagnitude > 0.01f)
         {
@@ -160,6 +159,10 @@ public class PlayerController : MonoBehaviour
 
     public bool IsRolling()
     {
+        if (animatorClipInfo == null)
+        {
+            animatorClipInfo = animator.GetCurrentAnimatorClipInfo(0);
+        }
         if (animatorClipInfo.Length == 0)
         {
             return false;
