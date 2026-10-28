@@ -486,9 +486,6 @@ AnimatorStateTransition:
     m_ConditionEvent: moveInputMagnitude
     m_EventTreshold: 0.01
   - m_ConditionMode: 2
-    m_ConditionEvent: run
-    m_EventTreshold: 0
-  - m_ConditionMode: 2
     m_ConditionEvent: isAttacking
     m_EventTreshold: 0
   - m_ConditionMode: 1
@@ -1170,7 +1167,7 @@ AnimatorState:
   m_MirrorParameterActive: 0
   m_CycleOffsetParameterActive: 0
   m_TimeParameterActive: 0
-  m_Motion: {fileID: 7400000, guid: 084f1ed8c79f0d84a9e5246762b97233, type: 2}
+  m_Motion: {fileID: 7400000, guid: cdaea4ad0991d1e42af07db34d3ba262, type: 2}
   m_Tag: 
   m_SpeedParameter: 
   m_MirrorParameter: 
