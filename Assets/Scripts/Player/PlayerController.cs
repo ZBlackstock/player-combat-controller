@@ -17,7 +17,7 @@ public class PlayerController : MonoBehaviour
     [field: SerializeField] public UI_LockOnVisual lockOnUI { get; private set; }
     private bool runToggled;
     [SerializeField] private float turnSpeed = 10f;
-    [SerializeField] private PlayerAttack playerAttack;
+    [SerializeField] private PlayerActions playerActions;
 
     public AnimatorStateInfo animatorStateInfo { get; private set; }
     public AnimatorClipInfo[] animatorClipInfo { get; private set; }
@@ -57,7 +57,7 @@ public class PlayerController : MonoBehaviour
 
     private void HandleMovement()
     {
-        if (playerAttack.isAttacking || IsRolling())
+        if (playerActions.isAttacking || IsRolling())
         {
             return;
         }
@@ -139,7 +139,7 @@ public class PlayerController : MonoBehaviour
 
         animator.SetBool("isLockedOn", cameraLockOn.isLockedOn);
         animator.SetBool("run", runToggled);
-        animator.SetBool("roll", IsRolling());
+        animator.SetBool("isRolling", IsRolling());
 
         // Not moving check
         if (PlayerInputController.Instance.moveInputVector.magnitude < minMoveSpeedCurrent)
@@ -167,7 +167,7 @@ public class PlayerController : MonoBehaviour
         {
             return false;
         }
-        return PlayerInputController.Instance.roll || animatorClipInfo[0].clip.name.Contains("Roll") && animatorStateInfo.normalizedTime < 0.8f;
+        return animatorClipInfo[0].clip.name.Contains("Roll") && animatorStateInfo.normalizedTime < 0.8f;
     }
 
     private void MatchAnimationSpeedWithMoveSpeed()

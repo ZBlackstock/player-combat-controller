@@ -2773,7 +2773,7 @@ MonoBehaviour:
   <cameraLockOn>k__BackingField: {fileID: 388852681}
   <lockOnUI>k__BackingField: {fileID: 621517939}
   turnSpeed: 50
-  playerAttack: {fileID: 1324647829}
+  playerActions: {fileID: 1324647829}
 --- !u!114 &1324647829
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2786,8 +2786,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d8af96ffa253ad34396e991a1a17cd38, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  attackInputRememberTime: 1
-  attackInputs: []
+  actionInputRememberTime: 1
+  actionInputs: []
   playerAttackCollision: {fileID: 1752670089}
 --- !u!4 &1339617171 stripped
 Transform:
