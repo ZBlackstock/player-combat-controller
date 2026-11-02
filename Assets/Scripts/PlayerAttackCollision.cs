@@ -5,7 +5,6 @@ using System.Collections;
 public class PlayerAttackCollision : MonoBehaviour
 {
     [SerializeField] private List<Enemy> enemiesToDisregard = new List<Enemy>();
-    [SerializeField] private float hitConnectDuration = 0.1f;
 
     private void OnTriggerEnter(Collider col)
     {
