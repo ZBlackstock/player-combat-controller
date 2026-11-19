@@ -32,7 +32,7 @@ public class PlayerAttackCollision : MonoBehaviour
             return;
         }
 
-        enemy.Stagger();
+        enemy.RecieveHit();
         StopCoroutine(HandleHitConnect());
         StartCoroutine(HandleHitConnect());
     }

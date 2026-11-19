@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.Collections;
+using PlayMaker;
 
 public class Enemy : MonoBehaviour
 {
@@ -7,14 +8,20 @@ public class Enemy : MonoBehaviour
     [SerializeField] private float staggerForce;
     [SerializeField] private float staggerDuration;
     public bool isStaggered { get; private set; }
+    public bool recievedHit; // 1 frame hit check
+    [SerializeField] private PlayMakerFSM playMaker;
+    [SerializeField] private float agroRangeDefault;
+    [SerializeField] private float agroRangeExtended;
 
-    public void Stagger()
+    public void RecieveHit()
     {
         if (isStaggered)
         {
             return;
         }
 
+        recievedHit = true;
+        playMaker.SendEvent("RecieveHit");
         StartCoroutine(StaggerSequence());
     }
 
@@ -33,5 +40,37 @@ public class Enemy : MonoBehaviour
             yield return null;
         }
         isStaggered = false;
+    }
+
+    private void Update()
+    {
+        recievedHit = false;
+        CheckAgroRange();
+    }
+
+    private void CheckAgroRange()
+    {
+        if (playMaker.FsmVariables.GetFsmBool("IsAgro").Value == true)//is agroed, use extended range
+        {
+            if (Vector3.Distance(PlayerController.Instance.transform.position, transform.position) < agroRangeExtended)
+            {
+                playMaker.SendEvent("WithinAgroRange");
+            }
+            else
+            {
+                playMaker.SendEvent("NotInAgroRange");
+            }
+        }
+        else //not agroed, use default range
+        {
+            if (Vector3.Distance(PlayerController.Instance.transform.position, transform.position) < agroRangeDefault)
+            {
+                playMaker.SendEvent("WithinAgroRange");
+            }
+            else
+            {
+                playMaker.SendEvent("NotInAgroRange");
+            }
+        }
     }
 }
