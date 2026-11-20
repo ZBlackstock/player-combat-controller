@@ -5,7 +5,7 @@ using HutongGames.PlayMaker.Actions;
 
 namespace HutongGames.PlayMakerEditor
 {
-    [CustomActionEditor(typeof(SetAnimatorFloat))]
+    [CustomActionEditor(typeof(EnemyAnimatorVariables))]
     public class SetAnimatorFloatActionEditor : OnAnimatorUpdateActionEditorBase
     {
 
