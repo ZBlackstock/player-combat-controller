@@ -12,6 +12,9 @@ public class Enemy : MonoBehaviour
     [SerializeField] private PlayMakerFSM playMaker;
     [SerializeField] private float agroRangeDefault;
     [SerializeField] private float agroRangeExtended;
+    [SerializeField] private float attackRangeDefault;
+    [SerializeField] private float attackRangeExtended;
+    [SerializeField] private float distanceFromPlayer;
 
     public void RecieveHit()
     {
@@ -46,11 +49,13 @@ public class Enemy : MonoBehaviour
     {
         recievedHit = false;
         CheckAgroRange();
+        CheckAttackRange();
+        distanceFromPlayer = Vector3.Distance(PlayerController.Instance.transform.position, transform.position);
     }
 
     private void CheckAgroRange()
     {
-        if (playMaker.FsmVariables.GetFsmBool("IsAgro").Value == true)//is agroed, use extended range
+        if (playMaker.FsmVariables.GetFsmBool("IsAgro").Value == true) //is agroed, use extended range
         {
             if (Vector3.Distance(PlayerController.Instance.transform.position, transform.position) < agroRangeExtended)
             {
@@ -70,6 +75,32 @@ public class Enemy : MonoBehaviour
             else
             {
                 playMaker.SendEvent("NotInAgroRange");
+            }
+        }
+    }
+
+    private void CheckAttackRange()
+    {
+        if (playMaker.FsmVariables.GetFsmBool("InAttackRange").Value == true) // use extended range
+        {
+            if (Vector3.Distance(PlayerController.Instance.transform.position, transform.position) < attackRangeExtended)
+            {
+                playMaker.SendEvent("InAttackRange");
+            }
+            else
+            {
+                playMaker.SendEvent("NotInAttackRange");
+            }
+        }
+        else //use default range
+        {
+            if (Vector3.Distance(PlayerController.Instance.transform.position, transform.position) < attackRangeDefault)
+            {
+                playMaker.SendEvent("InAttackRange");
+            }
+            else
+            {
+                playMaker.SendEvent("NotInAttackRange");
             }
         }
     }

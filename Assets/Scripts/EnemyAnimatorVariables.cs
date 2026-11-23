@@ -6,9 +6,9 @@ public class EnemyAnimatorVariables : MonoBehaviour
     [SerializeField] private Animator animator;
 
 
-    void Update()
+    void LateUpdate()
     {
-        animator.SetFloat("relativeVelocityAngle", Vector3.SignedAngle(-Vector3.forward, PlayerController.Instance.transform.position - transform.position, Vector3.up));
+        animator.SetFloat("relativeVelocityAngle", Vector3.SignedAngle(transform.forward, PlayerController.Instance.transform.position - transform.position, Vector3.up));
         animator.SetFloat("velocityMagnitude", rb.linearVelocity.magnitude);
     }
 }
