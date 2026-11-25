@@ -15,13 +15,13 @@ public class PlayerAttackCollision : MonoBehaviour
             {
                 return;
             }
-            HandleCollisionWithEnemy(enemy);
+            HandleCollisionWithEnemy(enemy, col.ClosestPoint(transform.position));
         }
     }
 
     ////////////////////////////////////////////////////////////
 
-    private void HandleCollisionWithEnemy(Enemy enemy)
+    private void HandleCollisionWithEnemy(Enemy enemy, Vector3 contactPoint)
     {
         if (!enemiesToDisregard.Contains(enemy))
         {
@@ -32,7 +32,7 @@ public class PlayerAttackCollision : MonoBehaviour
             return;
         }
 
-        enemy.RecieveHit();
+        enemy.RecieveHit(contactPoint);
         StopCoroutine(HandleHitConnect());
         StartCoroutine(HandleHitConnect());
     }

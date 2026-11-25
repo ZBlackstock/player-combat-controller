@@ -14,16 +14,20 @@ public class Enemy : MonoBehaviour
     [SerializeField] private float agroRangeExtended;
     [SerializeField] private float attackRangeDefault;
     [SerializeField] private float attackRangeExtended;
+    [SerializeField] private float tooCloseRangeDefault;
+    [SerializeField] private float tooCloseRangeExtended;
     [SerializeField] private float distanceFromPlayer;
     [SerializeField] private float hoverTimer;
+    [SerializeField] private EnemyFX FX;
 
-    public void RecieveHit()
+    public void RecieveHit(Vector3 contactPoint)
     {
-        if (isStaggered)
+        if (isStaggered) // May need to be changed if stagger takes too long
         {
             return;
         }
 
+        FX.PlayHitFX(contactPoint);
         recievedHit = true;
         playMaker.SendEvent("RecieveHit");
         StartCoroutine(StaggerSequence());
@@ -53,6 +57,7 @@ public class Enemy : MonoBehaviour
 
         CheckAgroRange();
         CheckAttackRange();
+        CheckTooCloseRange();
         SetPlayMakerVariables();
     }
 
@@ -60,6 +65,7 @@ public class Enemy : MonoBehaviour
     {
         playMaker.FsmVariables.GetFsmVector3("right").Value = (transform.right +(transform.forward / 8));
         playMaker.FsmVariables.GetFsmVector3("left").Value = (-transform.right +(transform.forward / 8));
+        playMaker.FsmVariables.GetFsmVector3("back").Value = -transform.forward;
     }
 
     private void CheckAgroRange()
@@ -110,6 +116,32 @@ public class Enemy : MonoBehaviour
             else
             {
                 playMaker.SendEvent("NotInAttackRange");
+            }
+        }
+    }
+
+    private void CheckTooCloseRange()
+    {
+        if (playMaker.FsmVariables.GetFsmBool("InTooCloseRange").Value == true) // use extended range
+        {
+            if (distanceFromPlayer < tooCloseRangeExtended)
+            {
+                playMaker.SendEvent("TooClose");
+            }
+            else
+            {
+                playMaker.SendEvent("NotTooClose");
+            }
+        }
+        else //use default range
+        {
+            if (distanceFromPlayer < tooCloseRangeDefault)
+            {
+                playMaker.SendEvent("TooClose");
+            }
+            else
+            {
+                playMaker.SendEvent("NotTooClose");
             }
         }
     }
