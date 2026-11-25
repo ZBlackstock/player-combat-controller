@@ -48,16 +48,24 @@ public class Enemy : MonoBehaviour
     private void Update()
     {
         recievedHit = false;
+        distanceFromPlayer = Vector3.Distance(PlayerController.Instance.transform.position, transform.position);
+
         CheckAgroRange();
         CheckAttackRange();
-        distanceFromPlayer = Vector3.Distance(PlayerController.Instance.transform.position, transform.position);
+        SetPlayMakerVariables();
+    }
+
+    private void SetPlayMakerVariables()
+    {
+        playMaker.FsmVariables.GetFsmVector3("right").Value = transform.right;
+        playMaker.FsmVariables.GetFsmVector3("left").Value = -transform.right;
     }
 
     private void CheckAgroRange()
     {
         if (playMaker.FsmVariables.GetFsmBool("IsAgro").Value == true) //is agroed, use extended range
         {
-            if (Vector3.Distance(PlayerController.Instance.transform.position, transform.position) < agroRangeExtended)
+            if (distanceFromPlayer < agroRangeExtended)
             {
                 playMaker.SendEvent("WithinAgroRange");
             }
@@ -68,7 +76,7 @@ public class Enemy : MonoBehaviour
         }
         else //not agroed, use default range
         {
-            if (Vector3.Distance(PlayerController.Instance.transform.position, transform.position) < agroRangeDefault)
+            if (distanceFromPlayer < agroRangeDefault)
             {
                 playMaker.SendEvent("WithinAgroRange");
             }
@@ -83,7 +91,7 @@ public class Enemy : MonoBehaviour
     {
         if (playMaker.FsmVariables.GetFsmBool("InAttackRange").Value == true) // use extended range
         {
-            if (Vector3.Distance(PlayerController.Instance.transform.position, transform.position) < attackRangeExtended)
+            if (distanceFromPlayer < attackRangeExtended)
             {
                 playMaker.SendEvent("InAttackRange");
             }
@@ -94,7 +102,7 @@ public class Enemy : MonoBehaviour
         }
         else //use default range
         {
-            if (Vector3.Distance(PlayerController.Instance.transform.position, transform.position) < attackRangeDefault)
+            if (distanceFromPlayer < attackRangeDefault)
             {
                 playMaker.SendEvent("InAttackRange");
             }
