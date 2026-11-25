@@ -63,9 +63,9 @@ AnimatorStateTransition:
   - m_ConditionMode: 4
     m_ConditionEvent: relativeVelocityAngle
     m_EventTreshold: -160
-  - m_ConditionMode: 4
+  - m_ConditionMode: 3
     m_ConditionEvent: velocityMagnitude
-    m_EventTreshold: -0.01
+    m_EventTreshold: 0.01
   m_DstStateMachine: {fileID: 0}
   m_DstState: {fileID: -8663598587804031543}
   m_Solo: 0
@@ -151,9 +151,9 @@ AnimatorStateTransition:
   - m_ConditionMode: 4
     m_ConditionEvent: relativeVelocityAngle
     m_EventTreshold: -25
-  - m_ConditionMode: 4
+  - m_ConditionMode: 3
     m_ConditionEvent: velocityMagnitude
-    m_EventTreshold: -0.01
+    m_EventTreshold: 0.01
   m_DstStateMachine: {fileID: 0}
   m_DstState: {fileID: -8600388209647673174}
   m_Solo: 0
@@ -178,13 +178,13 @@ AnimatorStateTransition:
   m_Conditions:
   - m_ConditionMode: 3
     m_ConditionEvent: relativeVelocityAngle
-    m_EventTreshold: -110
+    m_EventTreshold: -155
   - m_ConditionMode: 4
     m_ConditionEvent: relativeVelocityAngle
-    m_EventTreshold: -70
-  - m_ConditionMode: 4
+    m_EventTreshold: -115
+  - m_ConditionMode: 3
     m_ConditionEvent: velocityMagnitude
-    m_EventTreshold: -0.01
+    m_EventTreshold: 0.01
   m_DstStateMachine: {fileID: 0}
   m_DstState: {fileID: 2275672298295791235}
   m_Solo: 0
@@ -302,10 +302,10 @@ AnimatorStateMachine:
     m_Position: {x: 700, y: 430, z: 0}
   - serializedVersion: 1
     m_State: {fileID: 2013342474025836190}
-    m_Position: {x: 700, y: 330, z: 0}
+    m_Position: {x: 700, y: 380, z: 0}
   - serializedVersion: 1
     m_State: {fileID: 2275672298295791235}
-    m_Position: {x: 700, y: 380, z: 0}
+    m_Position: {x: 700, y: 330, z: 0}
   - serializedVersion: 1
     m_State: {fileID: 6658136219888385110}
     m_Position: {x: 700, y: 80, z: 0}
@@ -553,13 +553,13 @@ AnimatorStateTransition:
   m_Conditions:
   - m_ConditionMode: 3
     m_ConditionEvent: relativeVelocityAngle
-    m_EventTreshold: -155
+    m_EventTreshold: -110
   - m_ConditionMode: 4
     m_ConditionEvent: relativeVelocityAngle
-    m_EventTreshold: -115
-  - m_ConditionMode: 4
+    m_EventTreshold: -70
+  - m_ConditionMode: 3
     m_ConditionEvent: velocityMagnitude
-    m_EventTreshold: -0.01
+    m_EventTreshold: 0.01
   m_DstStateMachine: {fileID: 0}
   m_DstState: {fileID: 2013342474025836190}
   m_Solo: 0

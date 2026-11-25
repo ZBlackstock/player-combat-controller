@@ -15,6 +15,7 @@ public class Enemy : MonoBehaviour
     [SerializeField] private float attackRangeDefault;
     [SerializeField] private float attackRangeExtended;
     [SerializeField] private float distanceFromPlayer;
+    [SerializeField] private float hoverTimer;
 
     public void RecieveHit()
     {
@@ -57,8 +58,8 @@ public class Enemy : MonoBehaviour
 
     private void SetPlayMakerVariables()
     {
-        playMaker.FsmVariables.GetFsmVector3("right").Value = transform.right;
-        playMaker.FsmVariables.GetFsmVector3("left").Value = -transform.right;
+        playMaker.FsmVariables.GetFsmVector3("right").Value = (transform.right +(transform.forward / 8));
+        playMaker.FsmVariables.GetFsmVector3("left").Value = (-transform.right +(transform.forward / 8));
     }
 
     private void CheckAgroRange()

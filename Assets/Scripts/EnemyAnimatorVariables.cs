@@ -9,7 +9,7 @@ public class EnemyAnimatorVariables : MonoBehaviour
     void Update()
     {
         //animator.SetFloat("relativeAngle", Vector3.SignedAngle(transform.forward, PlayerController.Instance.transform.position - transform.position, Vector3.up));
-        animator.SetFloat("relativeVelocityAngle", Vector3.Dot(rb.linearVelocity, transform.forward));
-        animator.SetFloat("velocityMagnitude", rb.linearVelocity.magnitude);
+        animator.SetFloat("relativeVelocityAngle", Vector3.SignedAngle(transform.forward, rb.linearVelocity, Vector3.up));
+        animator.SetFloat("velocityMagnitude", rb.linearVelocity.sqrMagnitude > 0.001 ? rb.linearVelocity.sqrMagnitude : 0);
     }
 }
