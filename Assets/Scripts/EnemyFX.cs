@@ -2,10 +2,39 @@ using UnityEngine;
 
 public class EnemyFX : MonoBehaviour
 {
-    public GameObject hitFX;
+    public GameObject hitFX_Burst;
+    public GameObject hitFX_Slash;
+    [SerializeField] private SkinnedMeshRenderer bodySMR;
+    [SerializeField] private SkinnedMeshRenderer jointsSMR;
+    [SerializeField] private Material m_bodyDefault;
+    [SerializeField] private Material m_jointsDefault;
+    [SerializeField] private Material m_hit;
 
-    public void PlayHitFX(Vector3 contactPoint)
+    public void PlayHitFX_Burst(Vector3 contactPoint)
     {
-        Instantiate(hitFX, contactPoint, Quaternion.identity);
+        Instantiate(hitFX_Burst, contactPoint, Quaternion.identity);
+    }
+
+    public void PlayHitFX_Slash(Vector3 contactPoint, Vector3 lookAt)
+    {
+        GameObject FX = Instantiate(hitFX_Slash, contactPoint, Quaternion.identity);
+        FX.transform.LookAt(lookAt, transform.up);
+    }
+
+    public void SetMaterial(Material body, Material joints)
+    {
+        bodySMR.material = body;
+        jointsSMR.material = joints;
+    }
+
+    public void SetMaterialHit()
+    {
+        bodySMR.material = m_hit;
+        jointsSMR.material = m_hit;
+    }
+    public void SetMaterialDefault()
+    {
+        bodySMR.material = m_bodyDefault;
+        jointsSMR.material = m_jointsDefault;
     }
 }

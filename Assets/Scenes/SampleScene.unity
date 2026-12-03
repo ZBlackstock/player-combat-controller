@@ -1007,6 +1007,11 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
+--- !u!137 &457268075 stripped
+SkinnedMeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 5822821947120931875, guid: 2ca949083aa946e4db5b21466dcb428c, type: 3}
+  m_PrefabInstance: {fileID: 783755785}
+  m_PrefabAsset: {fileID: 0}
 --- !u!114 &477385433
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2011,6 +2016,11 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 2715566404302941441, guid: 2ca949083aa946e4db5b21466dcb428c, type: 3}
   m_PrefabInstance: {fileID: 783755785}
   m_PrefabAsset: {fileID: 0}
+--- !u!137 &783755788 stripped
+SkinnedMeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7813590141776298306, guid: 2ca949083aa946e4db5b21466dcb428c, type: 3}
+  m_PrefabInstance: {fileID: 783755785}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &783755789 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -290750445479886849, guid: 2ca949083aa946e4db5b21466dcb428c, type: 3}
@@ -2367,6 +2377,7 @@ MonoBehaviour:
   distanceFromPlayer: 0
   hoverTimer: 0
   FX: {fileID: 1780207581}
+  animator: {fileID: 1780207580}
 --- !u!54 &839061321
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -6985,6 +6996,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   enemiesToDisregard: []
+  hitConnectDuration: 0.1
 --- !u!1 &1755728737
 GameObject:
   m_ObjectHideFlags: 0
@@ -7043,7 +7055,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bed75533fcfbb3f419e3f6b0662dc69e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  hitFX: {fileID: 514128740705875712, guid: 0f7c15802e71d4344b53b6216d418626, type: 3}
+  hitFX_Burst: {fileID: 4727600040747388786, guid: 5d2d941da99b2c04c8a8f7cbb72775e7, type: 3}
+  hitFX_Slash: {fileID: 4727600040747388786, guid: 2b096eba60e5a614198c2cb14940f54b, type: 3}
+  bodySMR: {fileID: 457268075}
+  jointsSMR: {fileID: 783755788}
+  m_bodyDefault: {fileID: 2100000, guid: 2401e752d5481764f883220367d78209, type: 2}
+  m_jointsDefault: {fileID: -840037777384891287, guid: 985ebd8aab7f2b14ea002c38a4e9d58f, type: 3}
+  m_hit: {fileID: 2100000, guid: 41be223b8ab00fa43a8005b40816c424, type: 2}
 --- !u!1 &1847440607
 GameObject:
   m_ObjectHideFlags: 0

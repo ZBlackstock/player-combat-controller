@@ -19,6 +19,7 @@ public class Enemy : MonoBehaviour
     [SerializeField] private float distanceFromPlayer;
     [SerializeField] private float hoverTimer;
     [SerializeField] private EnemyFX FX;
+    [SerializeField] private Animator animator;
 
     public void RecieveHit(Vector3 contactPoint)
     {
@@ -27,10 +28,15 @@ public class Enemy : MonoBehaviour
             return;
         }
 
-        FX.PlayHitFX(contactPoint);
+        FX.PlayHitFX_Burst(contactPoint);
         recievedHit = true;
         playMaker.SendEvent("RecieveHit");
         StartCoroutine(StaggerSequence());
+    }
+
+    public void PlaySlashFX(Vector3 contactPoint, Vector3 lookAt)
+    {
+        FX.PlayHitFX_Slash(contactPoint,lookAt);
     }
 
     public IEnumerator StaggerSequence()
@@ -41,12 +47,18 @@ public class Enemy : MonoBehaviour
         force.y = 0;
         rb.AddForce(force, ForceMode.Impulse);
 
+        animator.speed = 0;
+        FX.SetMaterialHit();
+
         float timer = 0;
         while (timer < staggerDuration)
         {
             timer += Time.deltaTime;
             yield return null;
         }
+        animator.speed = 1;
+        FX.SetMaterialDefault();
+
         isStaggered = false;
     }
 
