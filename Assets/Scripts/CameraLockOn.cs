@@ -35,11 +35,19 @@ public class CameraLockOn : MonoBehaviour
 
     private void LateUpdate()
     {
-        if (lockOnToggled && currentCoroutine == null)
+        try
         {
-            targetPoint = new Vector3(lockOnTarget.position.x, lockOnTarget.position.y, lockOnTarget.position.z) - transform.position;
-            transform.rotation = Quaternion.LookRotation(targetPoint, Vector3.up);
+            if (lockOnToggled && currentCoroutine == null)
+            {
+                targetPoint = new Vector3(lockOnTarget.position.x, lockOnTarget.position.y, lockOnTarget.position.z) - transform.position;
+                transform.rotation = Quaternion.LookRotation(targetPoint, Vector3.up);
+            }
         }
+        catch
+        {
+            SetLockOn(false);
+        }
+
     }
 
     private void ResetCamera()

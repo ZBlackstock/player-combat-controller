@@ -4,11 +4,13 @@ public class EnemyFX : MonoBehaviour
 {
     public GameObject hitFX_Burst;
     public GameObject hitFX_Slash;
+    public GameObject deathFX;
     [SerializeField] private SkinnedMeshRenderer bodySMR;
     [SerializeField] private SkinnedMeshRenderer jointsSMR;
     [SerializeField] private Material m_bodyDefault;
     [SerializeField] private Material m_jointsDefault;
     [SerializeField] private Material m_hit;
+
 
     public void PlayHitFX_Burst(Vector3 contactPoint)
     {
@@ -17,8 +19,20 @@ public class EnemyFX : MonoBehaviour
 
     public void PlayHitFX_Slash(Vector3 contactPoint, Vector3 lookAt)
     {
-        GameObject FX = Instantiate(hitFX_Slash, contactPoint, Quaternion.identity);
-        FX.transform.LookAt(lookAt, transform.up);
+        try
+        {
+            GameObject FX = Instantiate(hitFX_Slash, contactPoint, Quaternion.identity);
+            FX.transform.LookAt(lookAt, transform.up);
+        }
+        catch
+        {
+            
+        }
+    }
+
+    public void PlayDeathFX()
+    {
+        Instantiate(deathFX, transform.position, Quaternion.identity);
     }
 
     public void SetMaterial(Material body, Material joints)

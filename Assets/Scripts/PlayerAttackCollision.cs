@@ -8,6 +8,7 @@ public class PlayerAttackCollision : MonoBehaviour
     private Vector3 firstContactPoint; // initial collision point with enemy
     private Vector3 currentContactPoint; // current collision point with enemy
     [SerializeField] private float hitConnectDuration; // should be same as enemy stagger duration
+    public int attackDamage = 2;
 
     private void OnTriggerEnter(Collider col)
     {
@@ -50,7 +51,7 @@ public class PlayerAttackCollision : MonoBehaviour
         }
 
         firstContactPoint = currentContactPoint;
-        enemy.RecieveHit(firstContactPoint);
+        enemy.RecieveHit(firstContactPoint, attackDamage);
         StopCoroutine(HandleHitConnect());
         StartCoroutine(HandleHitConnect());
         StartCoroutine(PlaySlashFX(enemy));

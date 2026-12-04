@@ -4,6 +4,9 @@ using PlayMaker;
 
 public class Enemy : MonoBehaviour
 {
+    [SerializeField] private int healthMax = 100;
+    [SerializeField] private int healthCurrent;
+
     [SerializeField] private Rigidbody rb;
     [SerializeField] private float staggerForce;
     [SerializeField] private float staggerDuration;
@@ -21,31 +24,37 @@ public class Enemy : MonoBehaviour
     [SerializeField] private EnemyFX FX;
     [SerializeField] private Animator animator;
 
-    public void RecieveHit(Vector3 contactPoint)
+    private void Start()
     {
-        if (isStaggered) // May need to be changed if stagger takes too long
-        {
-            return;
-        }
+        healthCurrent = healthMax;
+    }
 
+    public void RecieveHit(Vector3 contactPoint, int damage)
+    {
+        TakeDamage(damage);
         FX.PlayHitFX_Burst(contactPoint);
         recievedHit = true;
         playMaker.SendEvent("RecieveHit");
+        StopCoroutine(StaggerSequence());
         StartCoroutine(StaggerSequence());
     }
 
     public void PlaySlashFX(Vector3 contactPoint, Vector3 lookAt)
     {
-        FX.PlayHitFX_Slash(contactPoint,lookAt);
+        FX.PlayHitFX_Slash(contactPoint, lookAt);
     }
 
     public IEnumerator StaggerSequence()
     {
         isStaggered = true;
+        animator.SetBool("stagger", true);
 
         Vector3 force = (rb.position - PlayerController.Instance.rb.position).normalized * staggerForce;
         force.y = 0;
         rb.AddForce(force, ForceMode.Impulse);
+
+        yield return null;
+        yield return new WaitUntil(() => !animator.IsInTransition(0));
 
         animator.speed = 0;
         FX.SetMaterialHit();
@@ -56,10 +65,13 @@ public class Enemy : MonoBehaviour
             timer += Time.deltaTime;
             yield return null;
         }
+
         animator.speed = 1;
         FX.SetMaterialDefault();
+        yield return new WaitUntil(() => animator.GetCurrentAnimatorStateInfo(0).normalizedTime >= 0.8f);
 
         isStaggered = false;
+        animator.SetBool("stagger", false);
     }
 
     private void Update()
@@ -75,8 +87,8 @@ public class Enemy : MonoBehaviour
 
     private void SetPlayMakerVariables()
     {
-        playMaker.FsmVariables.GetFsmVector3("right").Value = (transform.right +(transform.forward / 8));
-        playMaker.FsmVariables.GetFsmVector3("left").Value = (-transform.right +(transform.forward / 8));
+        playMaker.FsmVariables.GetFsmVector3("right").Value = (transform.right + (transform.forward / 8));
+        playMaker.FsmVariables.GetFsmVector3("left").Value = (-transform.right + (transform.forward / 8));
         playMaker.FsmVariables.GetFsmVector3("back").Value = -transform.forward;
     }
 
@@ -156,5 +168,20 @@ public class Enemy : MonoBehaviour
                 playMaker.SendEvent("NotTooClose");
             }
         }
+    }
+
+    public void TakeDamage(int damage)
+    {
+        healthCurrent -= damage;
+        if (healthCurrent <= 0)
+        {
+            KillEnemy();
+        }
+    }
+
+    private void KillEnemy()
+    {
+        FX.PlayDeathFX();
+        Destroy(gameObject);
     }
 }

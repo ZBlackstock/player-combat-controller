@@ -104,20 +104,28 @@ public class PlayerController : MonoBehaviour
     {
         if (cameraLockOn.isLockedOn)
         {
-            Vector3 lookDir = cameraLockOn.lockOnTarget.position - transform.position;
-            lookDir.y = 0f;
-            if (lookDir.sqrMagnitude > 0.0001f)
+            try
             {
-                Quaternion targetRot = Quaternion.LookRotation(lookDir, Vector3.up);
+                Vector3 lookDir = cameraLockOn.lockOnTarget.position - transform.position;
+                lookDir.y = 0f;
+                if (lookDir.sqrMagnitude > 0.0001f)
+                {
+                    Quaternion targetRot = Quaternion.LookRotation(lookDir, Vector3.up);
+                    if (!runToggled && !IsRolling())
+                    {
+                        rb.MoveRotation(targetRot);
+                    }
+                }
                 if (!runToggled && !IsRolling())
                 {
-                    rb.MoveRotation(targetRot);
+                    return;
                 }
             }
-            if (!runToggled && !IsRolling())
+            catch
             {
-                return;
+
             }
+
         }
         // Not locked on
         if (rb.linearVelocity.sqrMagnitude > 0.01f)
