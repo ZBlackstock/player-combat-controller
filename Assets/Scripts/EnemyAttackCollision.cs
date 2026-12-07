@@ -14,12 +14,21 @@ public class EnemyAttackCollision : MonoBehaviour
 
     private void Update()
     {
-        isAttacking = enemy.animatorClipInfo[0].clip.name.Contains("ttack") && enemy.animatorStateInfo.normalizedTime < 0.95f;
-        enemy.animator.SetBool("isAttacking", isAttacking);
-        if (!isAttacking && !IsDisregardListEmpty())
+        try
         {
-            ClearDisregardList();
+            isAttacking = enemy.animator.GetBool("attackLeft") || enemy.animator.GetBool("attackRight") || enemy.animator.GetBool("attackUp") || enemy.animator.GetBool("attackDown");
+            enemy.animator.SetBool("isAttacking", isAttacking);
+
+            if (!isAttacking && !IsDisregardListEmpty())
+            {
+                ClearDisregardList();
+            }
         }
+        catch
+        {
+
+        }
+
     }
 
     private void OnTriggerEnter(Collider col)

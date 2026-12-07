@@ -25,6 +25,7 @@ public class Enemy : MonoBehaviour
     public Animator animator;
     public AnimatorStateInfo animatorStateInfo { get; private set; }
     public AnimatorClipInfo[] animatorClipInfo { get; private set; }
+    public bool isOpenToAttack;
 
     private void Start()
     {
@@ -33,12 +34,20 @@ public class Enemy : MonoBehaviour
 
     public void RecieveHit(Vector3 contactPoint, int damage)
     {
-        TakeDamage(damage);
-        FX.PlayHitFX_Burst(contactPoint);
-        recievedHit = true;
-        playMaker.SendEvent("RecieveHit");
-        StopCoroutine(StaggerSequence());
-        StartCoroutine(StaggerSequence());
+        if (isOpenToAttack)
+        {
+            TakeDamage(damage);
+            FX.PlayHitFX_Burst(contactPoint);
+            recievedHit = true;
+            playMaker.SendEvent("RecieveHit");
+            StopCoroutine(StaggerSequence());
+            StartCoroutine(StaggerSequence());
+        }
+        else
+        {
+            playMaker.SendEvent("BlockAttack");
+            print("block");
+        }
     }
 
     public void PlaySlashFX(Vector3 contactPoint, Vector3 lookAt)
