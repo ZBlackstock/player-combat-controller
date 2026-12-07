@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class EnemyFX : MonoBehaviour
+public class FX : MonoBehaviour
 {
     public GameObject hitFX_Burst;
     public GameObject hitFX_Slash;
@@ -46,6 +46,7 @@ public class EnemyFX : MonoBehaviour
         bodySMR.material = m_hit;
         jointsSMR.material = m_hit;
     }
+
     public void SetMaterialDefault()
     {
         bodySMR.material = m_bodyDefault;

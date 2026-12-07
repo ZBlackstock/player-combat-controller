@@ -21,8 +21,10 @@ public class Enemy : MonoBehaviour
     [SerializeField] private float tooCloseRangeExtended;
     [SerializeField] private float distanceFromPlayer;
     [SerializeField] private float hoverTimer;
-    [SerializeField] private EnemyFX FX;
-    [SerializeField] private Animator animator;
+    [SerializeField] private FX FX;
+    public Animator animator;
+    public AnimatorStateInfo animatorStateInfo { get; private set; }
+    public AnimatorClipInfo[] animatorClipInfo { get; private set; }
 
     private void Start()
     {
@@ -83,6 +85,7 @@ public class Enemy : MonoBehaviour
         CheckAttackRange();
         CheckTooCloseRange();
         SetPlayMakerVariables();
+        SetAnimatorVariables();
     }
 
     private void SetPlayMakerVariables()
@@ -90,6 +93,12 @@ public class Enemy : MonoBehaviour
         playMaker.FsmVariables.GetFsmVector3("right").Value = (transform.right + (transform.forward / 8));
         playMaker.FsmVariables.GetFsmVector3("left").Value = (-transform.right + (transform.forward / 8));
         playMaker.FsmVariables.GetFsmVector3("back").Value = -transform.forward;
+    }
+
+    private void SetAnimatorVariables()
+    {
+        animatorClipInfo = animator.GetCurrentAnimatorClipInfo(0);
+        animatorStateInfo = animator.GetCurrentAnimatorStateInfo(0);
     }
 
     private void CheckAgroRange()

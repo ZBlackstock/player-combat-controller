@@ -1,0 +1,99 @@
+using UnityEngine;
+using System.Collections.Generic;
+using System.Collections;
+
+public class EnemyAttackCollision : MonoBehaviour
+{
+    [SerializeField] private List<PlayerController> playersToDisregard = new List<PlayerController>();
+    private Vector3 firstContactPoint; // initial collision point with enemy
+    private Vector3 currentContactPoint; // current collision point with enemy
+    [SerializeField] private float hitConnectDuration; // should be same as enemy stagger duration
+    public int attackDamage = 20;
+    [SerializeField] private Enemy enemy;
+    public bool isAttacking;
+
+    private void Update()
+    {
+        isAttacking = enemy.animatorClipInfo[0].clip.name.Contains("ttack") && enemy.animatorStateInfo.normalizedTime < 0.95f;
+        enemy.animator.SetBool("isAttacking", isAttacking);
+        if (!isAttacking && !IsDisregardListEmpty())
+        {
+            ClearDisregardList();
+        }
+    }
+
+    private void OnTriggerEnter(Collider col)
+    {
+        if (col.CompareTag("Player"))
+        {
+            if (PlayerController.Instance == null)
+            {
+                return;
+            }
+            print("col");
+            currentContactPoint = col.ClosestPoint(transform.position);
+            HandleCollisionWithPlayer();
+        }
+    }
+
+    private void OnTriggerStay(Collider col)
+    {
+        if (col.CompareTag("Player"))
+        {
+            if (PlayerController.Instance == null)
+            {
+                return;
+            }
+            print("col stay");
+            currentContactPoint = col.ClosestPoint(transform.position);
+        }
+    }
+
+    ////////////////////////////////////////////////////////////
+
+    private void HandleCollisionWithPlayer()
+    {
+        if (!playersToDisregard.Contains(PlayerController.Instance))
+        {
+            playersToDisregard.Add(PlayerController.Instance);
+        }
+        else
+        {
+            print("return");
+            return;
+        }
+        
+
+        firstContactPoint = currentContactPoint;
+        PlayerController.Instance.RecieveHit(firstContactPoint, attackDamage);
+        StopCoroutine(HandleHitConnect());
+        StartCoroutine(HandleHitConnect());
+        StartCoroutine(PlaySlashFX());
+    }
+
+    private IEnumerator PlaySlashFX()
+    {
+        yield return null;
+        yield return null;
+        yield return null;
+        PlayerController.Instance.PlaySlashFX(firstContactPoint, currentContactPoint);
+    }
+
+    private IEnumerator HandleHitConnect()
+    {
+        yield return null;
+        // Nothing in here yet
+    }
+
+    ////////////////////////////////////////////////////////////
+
+    public void ClearDisregardList()
+    {
+        playersToDisregard = new List<PlayerController>();
+    }
+
+    public bool IsDisregardListEmpty()
+    {
+        return playersToDisregard.Count == 0;
+    }
+}

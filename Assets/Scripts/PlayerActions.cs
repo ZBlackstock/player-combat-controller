@@ -42,7 +42,7 @@ public class PlayerActions : MonoBehaviour
 
         isAttacking = PlayerController.Instance.animatorClipInfo[0].clip.name.Contains("ttack") && PlayerController.Instance.animatorStateInfo.normalizedTime < 0.8f;
         PlayerController.Instance.animator.SetBool("isAttacking", isAttacking);
-        if (isAttacking == false && !playerAttackCollision.IsDisregardListEmpty())
+        if (!isAttacking && !playerAttackCollision.IsDisregardListEmpty())
         {
             playerAttackCollision.ClearDisregardList();
         }

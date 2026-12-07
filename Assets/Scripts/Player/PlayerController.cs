@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections;
 
 public class PlayerController : MonoBehaviour
 {
@@ -21,6 +22,12 @@ public class PlayerController : MonoBehaviour
 
     public AnimatorStateInfo animatorStateInfo { get; private set; }
     public AnimatorClipInfo[] animatorClipInfo { get; private set; }
+
+    [SerializeField] private float staggerForce;
+    [SerializeField] private float staggerDuration;
+    public bool isStaggered { get; private set; }
+    [field: SerializeField] public PlayerHealth playerHealth { get; private set; }
+    [field: SerializeField] public FX playerFX { get; private set; }
 
     private void Awake()
     {
@@ -57,7 +64,7 @@ public class PlayerController : MonoBehaviour
 
     private void HandleMovement()
     {
-        if (playerActions.isAttacking || IsRolling())
+        if (playerActions.isAttacking || IsRolling() || isStaggered)
         {
             return;
         }
@@ -199,5 +206,50 @@ public class PlayerController : MonoBehaviour
     private bool IsInCombat()
     {
         return cameraLockOn.isLockedOn;
+    }
+
+    public void RecieveHit(Vector3 contactPoint, int damage)
+    {
+        playerHealth.TakeDamage(damage);
+        playerFX.PlayHitFX_Burst(contactPoint);
+        playerHealth.recievedHit = true;
+
+        StopCoroutine(StaggerSequence());
+        StartCoroutine(StaggerSequence());
+    }
+
+    public IEnumerator StaggerSequence()
+    {
+        isStaggered = true;
+        animator.SetBool("stagger", true);
+
+        Vector3 force = (rb.position - PlayerController.Instance.rb.position).normalized * staggerForce;
+        force.y = 0;
+        rb.AddForce(force, ForceMode.Impulse);
+
+        yield return null;
+        yield return new WaitUntil(() => !animator.IsInTransition(0));
+
+        animator.speed = 0;
+        playerFX.SetMaterialHit();
+
+        float timer = 0;
+        while (timer < staggerDuration)
+        {
+            timer += Time.deltaTime;
+            yield return null;
+        }
+
+        animator.speed = 1;
+        playerFX.SetMaterialDefault();
+        yield return new WaitUntil(() => animator.GetCurrentAnimatorStateInfo(0).normalizedTime >= 0.8f);
+
+        isStaggered = false;
+        animator.SetBool("stagger", false);
+    }
+
+    public void PlaySlashFX(Vector3 contactPoint, Vector3 lookAt)
+    {
+        playerFX.PlayHitFX_Slash(contactPoint, lookAt);
     }
 }

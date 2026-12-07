@@ -22,8 +22,6 @@ public class EnemyAnimatorVariables : MonoBehaviour
             return;
         }
 
-        //IF ATTACKING OR OTHERWISE IN MOVE: RETURN!
-
         animator.speed = rb.linearVelocity.sqrMagnitude > 0.001 ? rb.linearVelocity.sqrMagnitude : 0;
     }
 }
