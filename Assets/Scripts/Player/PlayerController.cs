@@ -208,22 +208,24 @@ public class PlayerController : MonoBehaviour
         return cameraLockOn.isLockedOn;
     }
 
-    public void RecieveHit(Vector3 contactPoint, int damage)
+    public void RecieveHit(Vector3 contactPoint, int damage, Vector3 enemyPos)
     {
         playerHealth.TakeDamage(damage);
         playerFX.PlayHitFX_Burst(contactPoint);
         playerHealth.recievedHit = true;
+        this.enemyPos = enemyPos;
 
         StopCoroutine(StaggerSequence());
         StartCoroutine(StaggerSequence());
     }
+    private Vector3 enemyPos;
 
     public IEnumerator StaggerSequence()
     {
         isStaggered = true;
         animator.SetBool("stagger", true);
 
-        Vector3 force = (rb.position - PlayerController.Instance.rb.position).normalized * staggerForce;
+        Vector3 force = (rb.position - enemyPos).normalized * staggerForce;
         force.y = 0;
         rb.AddForce(force, ForceMode.Impulse);
 

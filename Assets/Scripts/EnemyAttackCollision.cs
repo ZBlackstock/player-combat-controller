@@ -65,7 +65,7 @@ public class EnemyAttackCollision : MonoBehaviour
         
 
         firstContactPoint = currentContactPoint;
-        PlayerController.Instance.RecieveHit(firstContactPoint, attackDamage);
+        PlayerController.Instance.RecieveHit(firstContactPoint, attackDamage, transform.position);
         StopCoroutine(HandleHitConnect());
         StartCoroutine(HandleHitConnect());
         StartCoroutine(PlaySlashFX());
