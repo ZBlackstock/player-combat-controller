@@ -25,6 +25,9 @@ public class PlayerController : MonoBehaviour
 
     [SerializeField] private float staggerForce;
     [SerializeField] private float staggerDuration;
+
+    [SerializeField] private float knockbackForce;
+    [SerializeField] private float knockbackDuration;
     public bool isStaggered { get; private set; }
     [field: SerializeField] public PlayerHealth playerHealth { get; private set; }
     [field: SerializeField] public FX playerFX { get; private set; }
@@ -208,6 +211,14 @@ public class PlayerController : MonoBehaviour
         return cameraLockOn.isLockedOn;
     }
 
+    public void BlockHit(Vector3 contactPoint, Vector3 enemyPos)
+    {
+        playerHealth.recievedHit = true;
+        this.enemyPos = enemyPos;
+        StopCoroutine(KnockbackSequence());
+        StartCoroutine(KnockbackSequence());
+    }
+
     public void RecieveHit(Vector3 contactPoint, int damage, Vector3 enemyPos)
     {
         playerHealth.TakeDamage(damage);
@@ -244,7 +255,35 @@ public class PlayerController : MonoBehaviour
 
         animator.speed = 1;
         playerFX.SetMaterialDefault();
-        yield return new WaitUntil(() => animator.GetCurrentAnimatorStateInfo(0).normalizedTime >= 0.8f);
+        yield return new WaitUntil(() => animator.GetCurrentAnimatorStateInfo(0).normalizedTime >= 0.6f);
+
+        isStaggered = false;
+        animator.SetBool("stagger", false);
+    }
+
+    public IEnumerator KnockbackSequence()
+    {
+        isStaggered = true;
+        animator.SetBool("stagger", true);
+
+        Vector3 force = (rb.position - enemyPos).normalized * knockbackForce;
+        force.y = 0;
+        rb.AddForce(force, ForceMode.Impulse);
+
+        yield return null;
+        yield return new WaitUntil(() => !animator.IsInTransition(0));
+
+        animator.speed = 0;
+
+        float timer = 0;
+        while (timer < knockbackDuration)
+        {
+            timer += Time.deltaTime;
+            yield return null;
+        }
+
+        animator.speed = 1;
+        yield return new WaitUntil(() => animator.GetCurrentAnimatorStateInfo(0).normalizedTime >= 0.6f);
 
         isStaggered = false;
         animator.SetBool("stagger", false);

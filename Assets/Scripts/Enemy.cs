@@ -46,7 +46,7 @@ public class Enemy : MonoBehaviour
         else
         {
             playMaker.SendEvent("BlockAttack");
-            print("block");
+            PlayerController.Instance.BlockHit(contactPoint,transform.position);
         }
     }
 
