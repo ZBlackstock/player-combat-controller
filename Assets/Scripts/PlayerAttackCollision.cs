@@ -9,6 +9,7 @@ public class PlayerAttackCollision : MonoBehaviour
     private Vector3 currentContactPoint; // current collision point with enemy
     [SerializeField] private float hitConnectDuration; // should be same as enemy stagger duration
     public int attackDamage = 2;
+    public PlayerParryManager parryTimingManager;
 
     private void OnTriggerEnter(Collider col)
     {

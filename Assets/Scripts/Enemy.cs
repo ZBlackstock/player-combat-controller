@@ -10,6 +10,8 @@ public class Enemy : MonoBehaviour
     [SerializeField] private Rigidbody rb;
     [SerializeField] private float staggerForce;
     [SerializeField] private float staggerDuration;
+    [SerializeField] private float parryKnockbackForce;
+    [SerializeField] private float parryKnockbackDuration;
     public bool isStaggered { get; private set; }
     public bool recievedHit; // 1 frame hit check
     [SerializeField] private PlayMakerFSM playMaker;
@@ -26,6 +28,7 @@ public class Enemy : MonoBehaviour
     public AnimatorStateInfo animatorStateInfo { get; private set; }
     public AnimatorClipInfo[] animatorClipInfo { get; private set; }
     public bool isOpenToAttack;
+    public EnemyAttackCollision enemyAttackCollision;
 
     private void Start()
     {
@@ -41,12 +44,13 @@ public class Enemy : MonoBehaviour
             recievedHit = true;
             playMaker.SendEvent("RecieveHit");
             StopCoroutine(StaggerSequence());
+            StopCoroutine(ParriedSequence());
             StartCoroutine(StaggerSequence());
         }
-        else
+        else if (!enemyAttackCollision.isAttacking)
         {
             playMaker.SendEvent("BlockAttack");
-            PlayerController.Instance.BlockHit(contactPoint,transform.position);
+            PlayerController.Instance.BlockHit(contactPoint, transform.position);
         }
     }
 
@@ -55,10 +59,19 @@ public class Enemy : MonoBehaviour
         FX.PlayHitFX_Slash(contactPoint, lookAt);
     }
 
+    public void ParriedByPlayer()
+    {
+        playMaker.SendEvent("Parried");
+        StopCoroutine(ParriedSequence());
+        StartCoroutine(ParriedSequence());
+    }
+
     public IEnumerator StaggerSequence()
     {
         isStaggered = true;
         animator.SetBool("stagger", true);
+        isOpenToAttack = false;
+        animator.SetBool("parried", false);
 
         Vector3 force = (rb.position - PlayerController.Instance.rb.position).normalized * staggerForce;
         force.y = 0;
@@ -83,6 +96,34 @@ public class Enemy : MonoBehaviour
 
         isStaggered = false;
         animator.SetBool("stagger", false);
+    }
+
+    public IEnumerator ParriedSequence()
+    {
+        isOpenToAttack = true;
+        animator.SetBool("parried", true);
+
+        Vector3 force = (rb.position - PlayerController.Instance.rb.position).normalized * parryKnockbackForce;
+        force.y = 0;
+        rb.AddForce(force, ForceMode.Impulse);
+
+        yield return null;
+        yield return new WaitUntil(() => !animator.IsInTransition(0));
+
+        animator.speed = 0;
+
+        float timer = 0;
+        while (timer < parryKnockbackDuration)
+        {
+            timer += Time.deltaTime;
+            yield return null;
+        }
+
+        animator.speed = 1;
+        yield return new WaitUntil(() => animator.GetCurrentAnimatorStateInfo(0).normalizedTime >= 0.8f);
+
+        isOpenToAttack = false;
+        animator.SetBool("parried", false);
     }
 
     private void Update()

@@ -11,12 +11,15 @@ public class EnemyAttackCollision : MonoBehaviour
     public int attackDamage = 20;
     [SerializeField] private Enemy enemy;
     public bool isAttacking;
+    private enum EnemyAttackType { Left,Right,Up,Down}
+    private EnemyAttackType currentEnemyAttackType;
 
     private void Update()
     {
         try
         {
-            isAttacking = enemy.animator.GetBool("attackLeft") || enemy.animator.GetBool("attackRight") || enemy.animator.GetBool("attackUp") || enemy.animator.GetBool("attackDown");
+            isAttacking = enemy.animator.GetBool("attackLeft") || enemy.animator.GetBool("attackRight")
+                || enemy.animator.GetBool("attackUp") || enemy.animator.GetBool("attackDown");
             enemy.animator.SetBool("isAttacking", isAttacking);
 
             if (!isAttacking && !IsDisregardListEmpty())
@@ -39,7 +42,6 @@ public class EnemyAttackCollision : MonoBehaviour
             {
                 return;
             }
-            print("col");
             currentContactPoint = col.ClosestPoint(transform.position);
             HandleCollisionWithPlayer();
         }
@@ -53,7 +55,6 @@ public class EnemyAttackCollision : MonoBehaviour
             {
                 return;
             }
-            print("col stay");
             currentContactPoint = col.ClosestPoint(transform.position);
         }
     }
@@ -71,13 +72,28 @@ public class EnemyAttackCollision : MonoBehaviour
             print("return");
             return;
         }
-        
 
         firstContactPoint = currentContactPoint;
-        PlayerController.Instance.RecieveHit(firstContactPoint, attackDamage, transform.position);
-        StopCoroutine(HandleHitConnect());
-        StartCoroutine(HandleHitConnect());
-        StartCoroutine(PlaySlashFX());
+        print("check if parry");
+        //Parry or deal damage?
+        if (PlayerController.Instance.playerParryManager.playerWithinParryWindow)
+        {
+            //Is correct parry?
+            HandlePlayerParryCollision(PlayerController.Instance.playerParryManager.currentParryType, currentEnemyAttackType);
+        }
+        else // Not parrying, deal damage
+        {
+            PlayerController.Instance.RecieveHit(firstContactPoint, attackDamage, transform.position);
+            StopCoroutine(HandleHitConnect());
+            StartCoroutine(HandleHitConnect());
+            StartCoroutine(PlaySlashFX());
+        }
+    }
+
+    private void HandlePlayerParryCollision(PlayerParryManager.ParryType playerParryType, EnemyAttackType enemyAttackType)
+    {
+        print("PARRY!");
+        enemy.ParriedByPlayer();
     }
 
     private IEnumerator PlaySlashFX()

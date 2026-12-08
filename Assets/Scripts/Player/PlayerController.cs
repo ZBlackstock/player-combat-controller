@@ -31,6 +31,8 @@ public class PlayerController : MonoBehaviour
     public bool isStaggered { get; private set; }
     [field: SerializeField] public PlayerHealth playerHealth { get; private set; }
     [field: SerializeField] public FX playerFX { get; private set; }
+    [field: SerializeField] public PlayerAttackCollision playerAttackCollision { get; private set; }
+    [field: SerializeField] public PlayerParryManager playerParryManager { get; private set; }
 
     private void Awake()
     {
