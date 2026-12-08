@@ -74,6 +74,7 @@ public class PlayerController : MonoBehaviour
             return;
         }
 
+
         if (PlayerInputController.Instance.moveInputVector.magnitude > minMoveSpeedCurrent)
         {
             float cameraHeading = mainCamera.transform.eulerAngles.y;
@@ -213,12 +214,17 @@ public class PlayerController : MonoBehaviour
         return cameraLockOn.isLockedOn;
     }
 
+    private Coroutine knockbackSequence = null;
+    private Coroutine staggerSequence = null;
     public void BlockHit(Vector3 contactPoint, Vector3 enemyPos)
     {
         playerHealth.recievedHit = true;
         this.enemyPos = enemyPos;
-        StopCoroutine(KnockbackSequence());
-        StartCoroutine(KnockbackSequence());
+        if (knockbackSequence != null)
+        {
+            StopCoroutine(knockbackSequence);
+        }
+        knockbackSequence = StartCoroutine(KnockbackSequence());
     }
 
     public void RecieveHit(Vector3 contactPoint, int damage, Vector3 enemyPos)
@@ -228,8 +234,11 @@ public class PlayerController : MonoBehaviour
         playerHealth.recievedHit = true;
         this.enemyPos = enemyPos;
 
-        StopCoroutine(StaggerSequence());
-        StartCoroutine(StaggerSequence());
+        if (staggerSequence != null)
+        {
+            StopCoroutine(staggerSequence);
+        }
+        staggerSequence = StartCoroutine(StaggerSequence());
     }
     private Vector3 enemyPos;
 
@@ -268,23 +277,15 @@ public class PlayerController : MonoBehaviour
         isStaggered = true;
         animator.SetBool("stagger", true);
 
-        Vector3 force = (rb.position - enemyPos).normalized * knockbackForce;
+        Vector3 force = (rb.position - enemyPos);
         force.y = 0;
-        rb.AddForce(force, ForceMode.Impulse);
+        force = (force.normalized) * knockbackForce;
+
+        rb.linearVelocity = Vector3.zero;
 
         yield return null;
+        rb.AddForce(force, ForceMode.Impulse);
         yield return new WaitUntil(() => !animator.IsInTransition(0));
-
-        animator.speed = 0;
-
-        float timer = 0;
-        while (timer < knockbackDuration)
-        {
-            timer += Time.deltaTime;
-            yield return null;
-        }
-
-        animator.speed = 1;
         yield return new WaitUntil(() => animator.GetCurrentAnimatorStateInfo(0).normalizedTime >= 0.6f);
 
         isStaggered = false;

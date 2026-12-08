@@ -11,6 +11,9 @@ public class EnemyAttackCollision : MonoBehaviour
     public int attackDamage = 20;
     [SerializeField] private Enemy enemy;
     public bool isAttacking;
+    public bool ignorePlayerParries; // true after main body of attack is done, attacking in this period will end the attack animation and transition stright to a block
+
+    // Allow player to parry if in attack animation and !ignoreparry
     private enum EnemyAttackType { Left,Right,Up,Down}
     private EnemyAttackType currentEnemyAttackType;
 
@@ -94,6 +97,7 @@ public class EnemyAttackCollision : MonoBehaviour
     {
         print("PARRY!");
         enemy.ParriedByPlayer();
+        PlayerController.Instance.rb.linearVelocity = Vector3.zero;
     }
 
     private IEnumerator PlaySlashFX()

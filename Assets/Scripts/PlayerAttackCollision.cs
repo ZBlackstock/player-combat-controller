@@ -52,11 +52,11 @@ public class PlayerAttackCollision : MonoBehaviour
         }
 
         firstContactPoint = currentContactPoint;
-        enemy.RecieveHit(firstContactPoint, attackDamage);
-        StopCoroutine(HandleHitConnect());
-        StartCoroutine(HandleHitConnect());
+        enemy.RecieveHit(firstContactPoint, attackDamage);     
         StartCoroutine(PlaySlashFX(enemy));
     }
+
+    private Coroutine handleHitConnect;
 
     private IEnumerator PlaySlashFX(Enemy enemy)
     {
@@ -66,7 +66,16 @@ public class PlayerAttackCollision : MonoBehaviour
         enemy.PlaySlashFX(firstContactPoint, currentContactPoint);
     }
 
-    private IEnumerator HandleHitConnect()
+    public void SuccessfulHitConnect()
+    {
+        if (handleHitConnect != null)
+        {
+            StopCoroutine(handleHitConnect);
+        }
+        handleHitConnect = StartCoroutine(HandleSuccessfulHitConnect());
+    }
+
+    private IEnumerator HandleSuccessfulHitConnect()
     {
         PlayerController.Instance.animator.speed = 0;
         float timer = 0;
