@@ -2170,12 +2170,7 @@ PrefabInstance:
       objectReference: {fileID: 9100000, guid: daffdf0546d104c4988672011fb24c56, type: 2}
     - target: {fileID: 5866666021909216657, guid: 2ca949083aa946e4db5b21466dcb428c, type: 3}
       propertyPath: m_WarningMessage
-      value: "\nBinding warning: Some generic clip(s) animate transforms that are
-        already bound by a Humanoid avatar. These transforms can only be changed
-        by Humanoid clips.\n\tTransform 'mixamorig:LeftFoot'\n\tTransform 'mixamorig:RightArm'\n\tTransform
-        'mixamorig:LeftLeg'\n\tTransform 'mixamorig:RightFoot'\n\tTransform 'mixamorig:Head'\n\tTransform
-        'mixamorig:LeftUpLeg'\n\tTransform 'mixamorig:LeftArm'\n\tTransform 'mixamorig:RightHand'\n\tTransform
-        'mixamorig:RightLeg'\n\tTransform 'mixamorig:LeftForeArm'\n\tand more ..."
+      value: 
       objectReference: {fileID: 0}
     - target: {fileID: 5866666021909216657, guid: 2ca949083aa946e4db5b21466dcb428c, type: 3}
       propertyPath: m_ApplyRootMotion
@@ -2907,6 +2902,37 @@ MonoBehaviour:
     m_HintWeight: 1
     m_MaintainTargetPositionOffset: 0
     m_MaintainTargetRotationOffset: 0
+--- !u!1 &518421505
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 518421506}
+  m_Layer: 6
+  m_Name: BurstSpawn
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &518421506
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 518421505}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0, y: -0, z: 0.00433}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1413159723}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!136 &583066104
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -5628,7 +5654,7 @@ MonoBehaviour:
           tooltip: 
           showInInspector: 0
           networkSync: 0
-          value: 0.5
+          value: 0.2
         - useVariable: 0
           name: 
           tooltip: 
@@ -5646,13 +5672,13 @@ MonoBehaviour:
           tooltip: 
           showInInspector: 0
           networkSync: 0
-          value: 0.25
+          value: 0.1
         - useVariable: 0
           name: 
           tooltip: 
           showInInspector: 0
           networkSync: 0
-          value: 0.25
+          value: 0.2
         - useVariable: 0
           name: 
           tooltip: 
@@ -6022,7 +6048,7 @@ MonoBehaviour:
           tooltip: 
           showInInspector: 0
           networkSync: 0
-          value: 0.5
+          value: 0.2
         - useVariable: 0
           name: 
           tooltip: 
@@ -6040,13 +6066,13 @@ MonoBehaviour:
           tooltip: 
           showInInspector: 0
           networkSync: 0
-          value: 0.25
+          value: 0.1
         - useVariable: 0
           name: 
           tooltip: 
           showInInspector: 0
           networkSync: 0
-          value: 0.25
+          value: 0.2
         - useVariable: 0
           name: 
           tooltip: 
@@ -6482,7 +6508,7 @@ MonoBehaviour:
           tooltip: 
           showInInspector: 0
           networkSync: 0
-          value: 0.75
+          value: 0.5
         - useVariable: 1
           name: hoverDelay
           tooltip: 
@@ -6494,13 +6520,13 @@ MonoBehaviour:
           tooltip: 
           showInInspector: 0
           networkSync: 0
-          value: 0.25
+          value: 0.1
         - useVariable: 0
           name: 
           tooltip: 
           showInInspector: 0
           networkSync: 0
-          value: 0.25
+          value: 0.1
         - useVariable: 0
           name: 
           tooltip: 
@@ -7065,7 +7091,7 @@ MonoBehaviour:
           tooltip: 
           showInInspector: 0
           networkSync: 0
-          value: 0.7
+          value: 0
         - useVariable: 0
           name: 
           tooltip: 
@@ -10149,6 +10175,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: -1317237821928832618, guid: 4a5875fc6cc734f4ea7253a449d40094, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1963200633}
+    - targetCorrespondingSourceObject: {fileID: -1317237821928832618, guid: 4a5875fc6cc734f4ea7253a449d40094, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 518421506}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: -4435479309514564903, guid: 4a5875fc6cc734f4ea7253a449d40094, type: 3}
       insertIndex: 1
@@ -10213,6 +10242,7 @@ MonoBehaviour:
   enemy: {fileID: 839061320}
   isAttacking: 0
   ignorePlayerParries: 1
+  currentEnemyAttackType: 2
 --- !u!1 &1413936452 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 8817898888258712963, guid: 2ca949083aa946e4db5b21466dcb428c, type: 3}
@@ -11694,7 +11724,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fb59f64036f0fd2469991e9614b535a7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  <currentParryType>k__BackingField: 0
+  <currentParryType>k__BackingField: 2
   playerWithinParryWindow: 0
 --- !u!1 &1755728737
 GameObject:
@@ -11785,6 +11815,8 @@ MonoBehaviour:
   m_bodyDefault: {fileID: 2100000, guid: 2401e752d5481764f883220367d78209, type: 2}
   m_jointsDefault: {fileID: -840037777384891287, guid: 985ebd8aab7f2b14ea002c38a4e9d58f, type: 3}
   m_hit: {fileID: 2100000, guid: 41be223b8ab00fa43a8005b40816c424, type: 2}
+  parryBurst: {fileID: 4727600040747388786, guid: 5d2d941da99b2c04c8a8f7cbb72775e7, type: 3}
+  parryBurstSpawn: {fileID: 518421506}
 --- !u!1 &1802991024 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -1781356600409242780, guid: 2ca949083aa946e4db5b21466dcb428c, type: 3}
@@ -12254,6 +12286,8 @@ MonoBehaviour:
   m_bodyDefault: {fileID: -4565884009001823619, guid: cb7adb8c0209a6f4099fc73dc48d17d6, type: 3}
   m_jointsDefault: {fileID: -840037777384891287, guid: 985ebd8aab7f2b14ea002c38a4e9d58f, type: 3}
   m_hit: {fileID: 2100000, guid: 41be223b8ab00fa43a8005b40816c424, type: 2}
+  parryBurst: {fileID: 0}
+  parryBurstSpawn: {fileID: 0}
 --- !u!136 &2079855051
 CapsuleCollider:
   m_ObjectHideFlags: 0

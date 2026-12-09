@@ -50,7 +50,7 @@ public class PlayerAttackCollision : MonoBehaviour
         {
             return;
         }
-
+        print("CONTACT");
         firstContactPoint = currentContactPoint;
         enemy.RecieveHit(firstContactPoint, attackDamage);     
         StartCoroutine(PlaySlashFX(enemy));

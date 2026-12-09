@@ -13,6 +13,7 @@ public class Enemy : MonoBehaviour
     [SerializeField] private float parryKnockbackForce;
     [SerializeField] private float parryHaltDuration;
     public bool isStaggered { get; private set; }
+    public bool isParried { get; private set; }
     public bool recievedHit; // 1 frame hit check
     [SerializeField] private PlayMakerFSM playMaker;
     [SerializeField] private float agroRangeDefault;
@@ -23,7 +24,7 @@ public class Enemy : MonoBehaviour
     [SerializeField] private float tooCloseRangeExtended;
     [SerializeField] private float distanceFromPlayer;
     [SerializeField] private float hoverTimer;
-    [SerializeField] private FX FX;
+    public FX FX;
     public Animator animator;
     public AnimatorStateInfo animatorStateInfo { get; private set; }
     public AnimatorClipInfo[] animatorClipInfo { get; private set; }
@@ -40,6 +41,11 @@ public class Enemy : MonoBehaviour
 
     public void RecieveHit(Vector3 contactPoint, int damage)
     {
+        if(isStaggered)
+        {
+            return;
+        }
+
         if (isOpenToAttack)
         {
             PlayerController.Instance.playerAttackCollision.SuccessfulHitConnect();
@@ -59,7 +65,7 @@ public class Enemy : MonoBehaviour
         }
         else if (!enemyAttackCollision.isAttacking || enemyAttackCollision.isAttacking && enemyAttackCollision.ignorePlayerParries)
         {
-            playMaker.SendEvent("BlockAttack");
+            playMaker.SendEvent("BlockAttack"); // this is getting called when enemy parried, hit, and finished staggering
             PlayerController.Instance.BlockHit(contactPoint, transform.position);
         }
     }
