@@ -9,7 +9,6 @@ public class PlayerAttackCollision : MonoBehaviour
     private Vector3 currentContactPoint; // current collision point with enemy
     [SerializeField] private float hitConnectDuration; // should be same as enemy stagger duration
     public int attackDamage = 2;
-    public PlayerParryManager parryTimingManager;
 
     private void OnTriggerEnter(Collider col)
     {
@@ -52,18 +51,32 @@ public class PlayerAttackCollision : MonoBehaviour
         }
         print("CONTACT");
         firstContactPoint = currentContactPoint;
-        enemy.RecieveHit(firstContactPoint, attackDamage);     
-        StartCoroutine(PlaySlashFX(enemy));
+        if (enemy.RecieveHit(firstContactPoint, attackDamage)) // true = flesh hit. false = sparks
+        {
+            StartCoroutine(PlayHitSlashFX(enemy));
+        }
+        else
+        {
+            StartCoroutine(PlaySparksSlashFX(enemy));
+        }
     }
 
     private Coroutine handleHitConnect;
 
-    private IEnumerator PlaySlashFX(Enemy enemy)
+    private IEnumerator PlayHitSlashFX(Enemy enemy)
     {
         yield return null;
         yield return null;
         yield return null;
-        enemy.PlaySlashFX(firstContactPoint, currentContactPoint);
+        enemy.PlayHitSlashFX(firstContactPoint, currentContactPoint);
+    }
+
+    private IEnumerator PlaySparksSlashFX(Enemy enemy)
+    {
+        yield return null;
+        yield return null;
+        yield return null;
+        enemy.PlaySparksSlashFX(firstContactPoint, currentContactPoint);
     }
 
     public void SuccessfulHitConnect()

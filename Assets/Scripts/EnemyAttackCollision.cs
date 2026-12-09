@@ -105,9 +105,6 @@ public class EnemyAttackCollision : MonoBehaviour
             return;
         }
 
-        print("player parry type = " + playerParryType);
-        print("enemy attack type = " + enemyAttackType);
-
         switch (playerParryType)
         {
             case PlayerParryManager.ParryType.Left:
@@ -140,7 +137,6 @@ public class EnemyAttackCollision : MonoBehaviour
                 break;
         }
 
-        print("parry success!");
         // Successful parry!
         enemy.FX.PlayParryFX();
         enemy.ParriedByPlayer();

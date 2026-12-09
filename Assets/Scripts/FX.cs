@@ -4,6 +4,8 @@ public class FX : MonoBehaviour
 {
     public GameObject hitFX_Burst;
     public GameObject hitFX_Slash;
+    public GameObject swordContactFX_Burst;
+    public GameObject swordContactFX_Slash;
     public GameObject deathFX;
     [SerializeField] private SkinnedMeshRenderer bodySMR;
     [SerializeField] private SkinnedMeshRenderer jointsSMR;
@@ -12,6 +14,7 @@ public class FX : MonoBehaviour
     [SerializeField] private Material m_hit;
     [SerializeField] private GameObject parryBurst;
     [SerializeField] private Transform parryBurstSpawn;
+  
     public void PlayHitFX_Burst(Vector3 contactPoint)
     {
         Instantiate(hitFX_Burst, contactPoint, Quaternion.identity);
@@ -27,6 +30,24 @@ public class FX : MonoBehaviour
         catch
         {
             
+        }
+    }
+
+    public void PlaySwordSparks_Burst(Vector3 contactPoint)
+    {
+        Instantiate(swordContactFX_Burst, contactPoint, Quaternion.identity);
+    }
+
+    public void PlaySwordSparks_Slash(Vector3 contactPoint, Vector3 lookAt)
+    {
+        try
+        {
+            GameObject FX = Instantiate(swordContactFX_Slash, contactPoint, Quaternion.identity);
+            FX.transform.LookAt(lookAt, transform.up);
+        }
+        catch
+        {
+
         }
     }
 

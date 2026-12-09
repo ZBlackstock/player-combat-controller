@@ -44,7 +44,7 @@ public class PlayerActions : MonoBehaviour
         PlayerController.Instance.animator.SetBool("isAttacking", isAttacking);
         if (!isAttacking && !playerAttackCollision.IsDisregardListEmpty())
         {
-            playerAttackCollision.ClearDisregardList();
+            //playerAttackCollision.ClearDisregardList();
         }
     }
 

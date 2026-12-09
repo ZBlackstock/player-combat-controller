@@ -7,6 +7,7 @@ public class PlayerParryCollider : MonoBehaviour
     private void OnEnable()
     {
         playerParryManager.playerWithinParryWindow = true;
+        PlayerController.Instance.playerAttackCollision.ClearDisregardList();
     }
 
     private void OnDisable()

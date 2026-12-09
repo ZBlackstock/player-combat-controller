@@ -39,11 +39,11 @@ public class Enemy : MonoBehaviour
     private Coroutine staggerSequence;
     private Coroutine parriedSequence;
 
-    public void RecieveHit(Vector3 contactPoint, int damage)
+    public bool RecieveHit(Vector3 contactPoint, int damage)
     {
         if(isStaggered)
         {
-            return;
+            return false;
         }
 
         if (isOpenToAttack)
@@ -62,21 +62,30 @@ public class Enemy : MonoBehaviour
                 StopCoroutine(parriedSequence);
             }
             staggerSequence = StartCoroutine(StaggerSequence());
+            return true;
         }
-        else if (!enemyAttackCollision.isAttacking || enemyAttackCollision.isAttacking && enemyAttackCollision.ignorePlayerParries)
+        else if (!isParried && (!enemyAttackCollision.isAttacking || enemyAttackCollision.isAttacking && enemyAttackCollision.ignorePlayerParries))
         {
             playMaker.SendEvent("BlockAttack"); // this is getting called when enemy parried, hit, and finished staggering
             PlayerController.Instance.BlockHit(contactPoint, transform.position);
+            return false;
         }
+        return false;
     }
 
-    public void PlaySlashFX(Vector3 contactPoint, Vector3 lookAt)
+    public void PlayHitSlashFX(Vector3 contactPoint, Vector3 lookAt)
     {
         FX.PlayHitFX_Slash(contactPoint, lookAt);
     }
 
+    public void PlaySparksSlashFX(Vector3 contactPoint, Vector3 lookAt)
+    {
+        FX.PlaySwordSparks_Slash(contactPoint, lookAt);
+    }
+
     public void ParriedByPlayer()
     {
+        isParried = true;
         playMaker.SendEvent("Parried");
         if (parriedSequence != null)
         {
@@ -87,6 +96,7 @@ public class Enemy : MonoBehaviour
 
     public IEnumerator StaggerSequence()
     {
+        isParried = false;
         animator.speed = 1;
         isStaggered = true;
         animator.SetBool("stagger", true);
@@ -148,6 +158,7 @@ public class Enemy : MonoBehaviour
 
         isOpenToAttack = false;
         animator.SetBool("parried", false);
+        isParried = false;
     }
 
     private void Update()
