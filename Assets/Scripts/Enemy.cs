@@ -15,7 +15,7 @@ public class Enemy : MonoBehaviour
     public bool isStaggered { get; private set; }
     public bool isParried { get; private set; }
     public bool recievedHit; // 1 frame hit check
-    [SerializeField] private PlayMakerFSM playMaker;
+    [SerializeField] public PlayMakerFSM playMaker;
     [SerializeField] private float agroRangeDefault;
     [SerializeField] private float agroRangeExtended;
     [SerializeField] private float attackRangeDefault;

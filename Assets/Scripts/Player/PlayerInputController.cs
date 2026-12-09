@@ -24,7 +24,6 @@ public class PlayerInputController : MonoBehaviour
         else
         {
             Instance = this;
-            DontDestroyOnLoad(gameObject);
         }
     }
 

@@ -2170,7 +2170,12 @@ PrefabInstance:
       objectReference: {fileID: 9100000, guid: daffdf0546d104c4988672011fb24c56, type: 2}
     - target: {fileID: 5866666021909216657, guid: 2ca949083aa946e4db5b21466dcb428c, type: 3}
       propertyPath: m_WarningMessage
-      value: 
+      value: "\nBinding warning: Some generic clip(s) animate transforms that are
+        already bound by a Humanoid avatar. These transforms can only be changed
+        by Humanoid clips.\n\tTransform 'mixamorig:LeftFoot'\n\tTransform 'mixamorig:RightArm'\n\tTransform
+        'mixamorig:LeftLeg'\n\tTransform 'mixamorig:RightFoot'\n\tTransform 'mixamorig:Head'\n\tTransform
+        'mixamorig:LeftUpLeg'\n\tTransform 'mixamorig:LeftArm'\n\tTransform 'mixamorig:RightHand'\n\tTransform
+        'mixamorig:RightLeg'\n\tTransform 'mixamorig:LeftForeArm'\n\tand more ..."
       objectReference: {fileID: 0}
     - target: {fileID: 5866666021909216657, guid: 2ca949083aa946e4db5b21466dcb428c, type: 3}
       propertyPath: m_ApplyRootMotion
@@ -2594,7 +2599,6 @@ GameObject:
   - component: {fileID: 388852676}
   - component: {fileID: 388852677}
   - component: {fileID: 388852679}
-  - component: {fileID: 388852678}
   - component: {fileID: 388852680}
   - component: {fileID: 388852681}
   m_Layer: 0
@@ -2632,19 +2636,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   rotateSpeed: 150
---- !u!114 &388852678
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 388852675}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7cb58c6890a1c9640849003315b50c69, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DontKillMe
-  sceneNames: []
 --- !u!114 &388852679
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3194,6 +3185,94 @@ CapsuleCollider:
   m_Height: 0.3860979
   m_Direction: 1
   m_Center: {x: 0.0024284918, y: 0.061350122, z: -0.00085431343}
+--- !u!1 &697969725
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 697969726}
+  - component: {fileID: 697969729}
+  - component: {fileID: 697969728}
+  - component: {fileID: 697969727}
+  m_Layer: 5
+  m_Name: Image
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &697969726
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 697969725}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1994669690}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &697969727
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 697969725}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 550bb1c72fccc034a84e009dcf13abed, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FadeBlack
+--- !u!114 &697969728
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 697969725}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 0, g: 0, b: 0, a: 0}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 21300000, guid: b8db3fa54dd6c264dbe8123cde0464a0, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &697969729
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 697969725}
+  m_CullTransparentMesh: 1
 --- !u!4 &709888410 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -1812909498023395591, guid: 2ca949083aa946e4db5b21466dcb428c, type: 3}
@@ -4396,7 +4475,7 @@ MonoBehaviour:
       position:
         serializedVersion: 2
         x: 52
-        y: 132
+        y: 164
         width: 132.11
         height: 48
       isBreakpoint: 0
@@ -4517,7 +4596,7 @@ MonoBehaviour:
       position:
         serializedVersion: 2
         x: 50.875
-        y: 285.03906
+        y: 317.03906
         width: 100
         height: 32
       isBreakpoint: 0
@@ -4590,7 +4669,7 @@ MonoBehaviour:
       position:
         serializedVersion: 2
         x: 309.07812
-        y: 165.94531
+        y: 197.94531
         width: 132.11
         height: 64
       isBreakpoint: 0
@@ -4793,7 +4872,7 @@ MonoBehaviour:
       position:
         serializedVersion: 2
         x: 535.47656
-        y: 164.4375
+        y: 196.4375
         width: 115.3
         height: 32
       isBreakpoint: 0
@@ -5212,7 +5291,7 @@ MonoBehaviour:
       position:
         serializedVersion: 2
         x: 1069.7891
-        y: 171.27344
+        y: 203.27344
         width: 109.12
         height: 32
       isBreakpoint: 0
@@ -5447,7 +5526,7 @@ MonoBehaviour:
       position:
         serializedVersion: 2
         x: 761.0078
-        y: 301.60938
+        y: 333.60938
         width: 136.19
         height: 96
       isBreakpoint: 0
@@ -5841,7 +5920,7 @@ MonoBehaviour:
       position:
         serializedVersion: 2
         x: 758.7656
-        y: 411.9453
+        y: 443.9453
         width: 136.19
         height: 96
       isBreakpoint: 0
@@ -6235,7 +6314,7 @@ MonoBehaviour:
       position:
         serializedVersion: 2
         x: 756.75
-        y: 177.67188
+        y: 209.67188
         width: 136.19
         height: 96
       isBreakpoint: 0
@@ -6710,7 +6789,7 @@ MonoBehaviour:
       position:
         serializedVersion: 2
         x: 753.5156
-        y: 523.21094
+        y: 555.21094
         width: 136.19
         height: 48
       isBreakpoint: 0
@@ -6981,7 +7060,7 @@ MonoBehaviour:
       position:
         serializedVersion: 2
         x: 1021.41406
-        y: 391.65625
+        y: 423.65625
         width: 100
         height: 80
       isBreakpoint: 0
@@ -7164,7 +7243,7 @@ MonoBehaviour:
       position:
         serializedVersion: 2
         x: 1060.2344
-        y: 217.4375
+        y: 249.4375
         width: 109.12
         height: 32
       isBreakpoint: 0
@@ -7399,7 +7478,7 @@ MonoBehaviour:
       position:
         serializedVersion: 2
         x: 1051.1328
-        y: 265.15625
+        y: 297.15625
         width: 109.12
         height: 32
       isBreakpoint: 0
@@ -7634,7 +7713,7 @@ MonoBehaviour:
       position:
         serializedVersion: 2
         x: 1042.0391
-        y: 311.75
+        y: 343.75
         width: 109.12
         height: 32
       isBreakpoint: 0
@@ -7869,7 +7948,7 @@ MonoBehaviour:
       position:
         serializedVersion: 2
         x: 1182.2422
-        y: 542.40625
+        y: 574.40625
         width: 124.16
         height: 32
       isBreakpoint: 0
@@ -8278,7 +8357,7 @@ MonoBehaviour:
       position:
         serializedVersion: 2
         x: 1030.0312
-        y: 104.90625
+        y: 136.90625
         width: 124.16
         height: 32
       isBreakpoint: 0
@@ -8722,6 +8801,112 @@ MonoBehaviour:
         - everyFrame
         paramDataPos: 00000000000000000000000001000000000000000100000000000000000000000100000002000000000000000100000002000000010000000500000002000000000000000200000006000000070000000300000001000000030000000b0000000c000000040000000200000004000000100000001100000005000000030000000500000015000000160000000600000004000000060000001a0000001b0000000700000005000000070000001f0000002000000003000000000000002400000008000000000000000600000001000000020000000300000004000000080000000400000005000000050000000600000025000000260000000700000008000000090000000100000002000000030000002a000000
         paramByteDataSize: 000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000400000001000000000000000000000000000000010000000400000000000000000000000000000001000000040000000000000000000000000000000100000004000000000000000000000000000000010000000400000000000000000000000000000001000000040000000000000000000000000000000100000004000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000400000000000000000000000000000000000000000000000000000001000000
+    - name: IdleAfterDeath
+      description: 
+      colorIndex: 0
+      position:
+        serializedVersion: 2
+        x: 277.1797
+        y: 111.71875
+        width: 115.35
+        height: 16
+      isBreakpoint: 0
+      isSequence: 0
+      hideUnused: 0
+      transitions: []
+      actionData:
+        actionNames:
+        - HutongGames.PlayMaker.Actions.LookAt
+        customNames:
+        - 
+        actionEnabled: 01
+        actionIsOpen: 01
+        actionStartIndex: 00000000
+        actionHashCodes: d5799805
+        unityObjectParams: []
+        fsmGameObjectParams:
+        - useVariable: 0
+          name: 
+          tooltip: 
+          showInInspector: 0
+          networkSync: 0
+          value: {fileID: 1324647822}
+        fsmOwnerDefaultParams:
+        - ownerOption: 0
+          gameObject:
+            useVariable: 0
+            name: 
+            tooltip: 
+            showInInspector: 0
+            networkSync: 0
+            value: {fileID: 0}
+        animationCurveParams: []
+        functionCallParams: []
+        fsmTemplateControlParams: []
+        fsmEventTargetParams: []
+        fsmPropertyParams: []
+        layoutOptionParams: []
+        fsmStringParams: []
+        fsmObjectParams: []
+        fsmVarParams: []
+        fsmArrayParams: []
+        fsmEnumParams: []
+        fsmFloatParams: []
+        fsmIntParams: []
+        fsmBoolParams:
+        - useVariable: 0
+          name: 
+          tooltip: 
+          showInInspector: 0
+          networkSync: 0
+          value: 1
+        - useVariable: 0
+          name: 
+          tooltip: 
+          showInInspector: 0
+          networkSync: 0
+          value: 0
+        fsmVector2Params: []
+        fsmVector3Params:
+        - useVariable: 1
+          name: 
+          tooltip: 
+          showInInspector: 0
+          networkSync: 0
+          value: {x: 0, y: 0, z: 0}
+        - useVariable: 1
+          name: 
+          tooltip: 
+          showInInspector: 0
+          networkSync: 0
+          value: {x: 0, y: 0, z: 0}
+        fsmColorParams:
+        - useVariable: 0
+          name: 
+          tooltip: 
+          showInInspector: 0
+          networkSync: 0
+          value: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
+        fsmRectParams: []
+        fsmQuaternionParams: []
+        stringParams: []
+        byteData: 01
+        arrayParamSizes: 
+        arrayParamTypes: []
+        customTypeSizes: 
+        customTypeNames: []
+        paramDataType: 14000000130000001c0000001c00000011000000110000001900000001000000
+        paramName:
+        - gameObject
+        - targetObject
+        - targetPosition
+        - upVector
+        - keepVertical
+        - debug
+        - debugLineColor
+        - everyFrame
+        paramDataPos: 0000000000000000000000000100000000000000010000000000000000000000
+        paramByteDataSize: 0000000000000000000000000000000000000000000000000000000001000000
     events:
     - name: FINISHED
       isSystemEvent: 1
@@ -8789,6 +8974,9 @@ MonoBehaviour:
     - name: Parried
       isSystemEvent: 0
       isGlobal: 0
+    - name: PlayerDead
+      isSystemEvent: 0
+      isGlobal: 0
     globalTransitions:
     - fsmEvent:
         name: BlockAttack
@@ -8804,6 +8992,15 @@ MonoBehaviour:
         isSystemEvent: 0
         isGlobal: 0
       toState: Parried
+      linkStyle: 0
+      linkConstraint: 0
+      linkTarget: 0
+      colorIndex: 0
+    - fsmEvent:
+        name: PlayerDead
+        isSystemEvent: 0
+        isGlobal: 0
+      toState: IdleAfterDeath
       linkStyle: 0
       linkConstraint: 0
       linkTarget: 0
@@ -9714,7 +9911,7 @@ MonoBehaviour:
   <lockOnUI>k__BackingField: {fileID: 621517939}
   turnSpeed: 50
   playerActions: {fileID: 1324647829}
-  staggerForce: 15
+  staggerForce: 25
   staggerDuration: 0.2
   knockbackForce: 10
   knockbackDuration: 0.15
@@ -9722,6 +9919,7 @@ MonoBehaviour:
   <playerFX>k__BackingField: {fileID: 2067330731}
   <playerAttackCollision>k__BackingField: {fileID: 1752670089}
   <playerParryManager>k__BackingField: {fileID: 1752670092}
+  isDead: 0
 --- !u!114 &1324647829
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9752,6 +9950,7 @@ MonoBehaviour:
   <healthMax>k__BackingField: 100
   <healthCurrent>k__BackingField: 100
   recievedHit: 0
+  gameManager: {fileID: 1359855086}
 --- !u!4 &1339617171 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6502182839619065283, guid: 2ca949083aa946e4db5b21466dcb428c, type: 3}
@@ -9895,6 +10094,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6d939db2060447a4683f87a8c705d288, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  delayBeforeFadeBlack: 2
+  fadeBlackDuration: 2
+  delayBeforeReload: 7
 --- !u!4 &1359855087
 Transform:
   m_ObjectHideFlags: 0
@@ -11914,10 +12116,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bed75533fcfbb3f419e3f6b0662dc69e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  hitFX_Burst: {fileID: 4727600040747388786, guid: 5d2d941da99b2c04c8a8f7cbb72775e7, type: 3}
-  hitFX_Slash: {fileID: 4727600040747388786, guid: 2b096eba60e5a614198c2cb14940f54b, type: 3}
-  swordContactFX_Burst: {fileID: 4727600040747388786, guid: 809bd87ced57b7d4da91af443fde462c, type: 3}
-  swordContactFX_Slash: {fileID: 4727600040747388786, guid: 9517d70ef99098442acc1e4dcf8d9d54, type: 3}
+  hitFX_Burst: {fileID: 4727600040747388786, guid: 809bd87ced57b7d4da91af443fde462c, type: 3}
+  hitFX_Slash: {fileID: 4727600040747388786, guid: 9517d70ef99098442acc1e4dcf8d9d54, type: 3}
+  swordContactFX_Burst: {fileID: 4727600040747388786, guid: 5d2d941da99b2c04c8a8f7cbb72775e7, type: 3}
+  swordContactFX_Slash: {fileID: 4727600040747388786, guid: 2b096eba60e5a614198c2cb14940f54b, type: 3}
   deathFX: {fileID: 4727600040747388786, guid: e16817b8bf2ca234b989108b56720b2a, type: 3}
   bodySMR: {fileID: 457268075}
   jointsSMR: {fileID: 783755788}
@@ -12219,6 +12421,108 @@ TrailRenderer:
   m_Autodestruct: 0
   m_Emitting: 1
   m_ApplyActiveColorSpace: 1
+--- !u!1 &1994669686
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1994669690}
+  - component: {fileID: 1994669689}
+  - component: {fileID: 1994669688}
+  - component: {fileID: 1994669687}
+  m_Layer: 5
+  m_Name: _FadeBlack
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1994669687
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1994669686}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc42784cf147c0c48a680349fa168899, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.GraphicRaycaster
+  m_IgnoreReversedGraphics: 1
+  m_BlockingObjects: 0
+  m_BlockingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+--- !u!114 &1994669688
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1994669686}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0cd44c1031e13a943bb63640046fad76, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.CanvasScaler
+  m_UiScaleMode: 1
+  m_ReferencePixelsPerUnit: 100
+  m_ScaleFactor: 1
+  m_ReferenceResolution: {x: 1920, y: 1080}
+  m_ScreenMatchMode: 0
+  m_MatchWidthOrHeight: 0
+  m_PhysicalUnit: 3
+  m_FallbackScreenDPI: 96
+  m_DefaultSpriteDPI: 96
+  m_DynamicPixelsPerUnit: 1
+  m_PresetInfoIsWorld: 0
+--- !u!223 &1994669689
+Canvas:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1994669686}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_RenderMode: 0
+  m_Camera: {fileID: 0}
+  m_PlaneDistance: 100
+  m_PixelPerfect: 0
+  m_ReceivesEvents: 1
+  m_OverrideSorting: 0
+  m_OverridePixelPerfect: 0
+  m_SortingBucketNormalizedSize: 0
+  m_VertexColorAlwaysGammaSpace: 0
+  m_AdditionalShaderChannelsFlag: 0
+  m_UpdateRectTransformForStandalone: 0
+  m_SortingLayerID: 0
+  m_SortingOrder: 10
+  m_TargetDisplay: 0
+--- !u!224 &1994669690
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1994669686}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 0, y: 0, z: 0}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 697969726}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0, y: 0}
 --- !u!1 &2002834087
 GameObject:
   m_ObjectHideFlags: 0
@@ -12387,10 +12691,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bed75533fcfbb3f419e3f6b0662dc69e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  hitFX_Burst: {fileID: 4727600040747388786, guid: 5d2d941da99b2c04c8a8f7cbb72775e7, type: 3}
-  hitFX_Slash: {fileID: 4727600040747388786, guid: 2b096eba60e5a614198c2cb14940f54b, type: 3}
-  swordContactFX_Burst: {fileID: 4727600040747388786, guid: 809bd87ced57b7d4da91af443fde462c, type: 3}
-  swordContactFX_Slash: {fileID: 4727600040747388786, guid: 9517d70ef99098442acc1e4dcf8d9d54, type: 3}
+  hitFX_Burst: {fileID: 4727600040747388786, guid: 809bd87ced57b7d4da91af443fde462c, type: 3}
+  hitFX_Slash: {fileID: 4727600040747388786, guid: 9517d70ef99098442acc1e4dcf8d9d54, type: 3}
+  swordContactFX_Burst: {fileID: 4727600040747388786, guid: 5d2d941da99b2c04c8a8f7cbb72775e7, type: 3}
+  swordContactFX_Slash: {fileID: 4727600040747388786, guid: 2b096eba60e5a614198c2cb14940f54b, type: 3}
   deathFX: {fileID: 4727600040747388786, guid: e16817b8bf2ca234b989108b56720b2a, type: 3}
   bodySMR: {fileID: 952450222}
   jointsSMR: {fileID: 1236550998}
@@ -12738,6 +13042,7 @@ SceneRoots:
   - {fileID: 1359855087}
   - {fileID: 832575519}
   - {fileID: 621517941}
+  - {fileID: 1994669690}
   - {fileID: 2002834090}
   - {fileID: 152990680}
   - {fileID: 388852676}

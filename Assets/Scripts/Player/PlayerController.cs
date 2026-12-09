@@ -33,6 +33,7 @@ public class PlayerController : MonoBehaviour
     [field: SerializeField] public FX playerFX { get; private set; }
     [field: SerializeField] public PlayerAttackCollision playerAttackCollision { get; private set; }
     [field: SerializeField] public PlayerParryManager playerParryManager { get; private set; }
+    [field: SerializeField] public bool isDead;
 
     private void Awake()
     {
@@ -43,7 +44,6 @@ public class PlayerController : MonoBehaviour
         else
         {
             Instance = this;
-            DontDestroyOnLoad(gameObject);
         }
         rb = GetComponent<Rigidbody>();
         mainCamera = FindFirstObjectByType<Camera>();
@@ -69,7 +69,7 @@ public class PlayerController : MonoBehaviour
 
     private void HandleMovement()
     {
-        if (playerActions.isAttacking || IsRolling() || isStaggered)
+        if (playerActions.isAttacking || IsRolling() || isStaggered || isDead)
         {
             return;
         }
@@ -155,6 +155,10 @@ public class PlayerController : MonoBehaviour
 
     private void SetAnimatorVariables()
     {
+        if (isDead)
+        {
+            return;
+        }
         animatorClipInfo = animator.GetCurrentAnimatorClipInfo(0);
         animatorStateInfo = animator.GetCurrentAnimatorStateInfo(0);
 

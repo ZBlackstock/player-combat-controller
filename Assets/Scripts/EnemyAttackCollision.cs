@@ -66,6 +66,12 @@ public class EnemyAttackCollision : MonoBehaviour
 
     private void HandleCollisionWithPlayer()
     {
+        if (PlayerController.Instance.isDead)
+        {
+            enemy.playMaker.SendEvent("PlayerDead");
+            enemy.animator.SetBool("playerDead", true);
+            return;
+        }
         if (!playersToDisregard.Contains(PlayerController.Instance))
         {
             playersToDisregard.Add(PlayerController.Instance);

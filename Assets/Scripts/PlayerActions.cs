@@ -26,6 +26,10 @@ public class PlayerActions : MonoBehaviour
 
     void Update()
     {
+        if (PlayerController.Instance.isDead)
+        {
+            return;
+        }
         DecrementTimers();
         CheckInputs();
         AssignNextAction();
@@ -35,17 +39,20 @@ public class PlayerActions : MonoBehaviour
 
     private void SetAnimatorVariables()
     {
-        if (PlayerController.Instance.animatorClipInfo.Length == 0)
+        try
         {
-            return;
+            isAttacking = PlayerController.Instance.animatorClipInfo[0].clip.name.Contains("ttack") && PlayerController.Instance.animatorStateInfo.normalizedTime < 0.8f;
+            PlayerController.Instance.animator.SetBool("isAttacking", isAttacking);
+            if (!isAttacking && !playerAttackCollision.IsDisregardListEmpty())
+            {
+                //playerAttackCollision.ClearDisregardList();
+            }
         }
+        catch
+        {
 
-        isAttacking = PlayerController.Instance.animatorClipInfo[0].clip.name.Contains("ttack") && PlayerController.Instance.animatorStateInfo.normalizedTime < 0.8f;
-        PlayerController.Instance.animator.SetBool("isAttacking", isAttacking);
-        if (!isAttacking && !playerAttackCollision.IsDisregardListEmpty())
-        {
-            //playerAttackCollision.ClearDisregardList();
         }
+  
     }
 
     private void CheckInputs()

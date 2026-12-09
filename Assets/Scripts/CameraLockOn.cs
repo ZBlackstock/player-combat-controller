@@ -35,6 +35,12 @@ public class CameraLockOn : MonoBehaviour
 
     private void LateUpdate()
     {
+        if (PlayerController.Instance.isDead)
+        {
+            SetLockOn(false);
+            return;
+        }
+
         try
         {
             if (lockOnToggled && currentCoroutine == null)
