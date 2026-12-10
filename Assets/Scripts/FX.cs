@@ -1,4 +1,6 @@
 using UnityEngine;
+using System.Collections;
+using System.Collections.Generic;
 
 public class FX : MonoBehaviour
 {
@@ -13,10 +15,13 @@ public class FX : MonoBehaviour
     [SerializeField] private Material m_jointsDefault;
     [SerializeField] private Material m_hit;
     [SerializeField] private ParticleSystem parryBurst;
+    [SerializeField] private ParticleSystem blockBurst;
     [SerializeField] private AudioClip hit0;
     [SerializeField] private AudioClip hit1;
     [SerializeField] private AudioClip hit2;
     [SerializeField] private AudioSource audioSource;
+    public AudioClip[] footsteps;
+    public GameObject footstepsAudioObject;
 
     public void PlayHitFX_Burst(Vector3 contactPoint)
     {
@@ -64,6 +69,11 @@ public class FX : MonoBehaviour
         parryBurst.Play();
     }
 
+    public void PlayBlockFX()
+    {
+        blockBurst.Play();
+    }
+
     public void SetMaterial(Material body, Material joints)
     {
         bodySMR.material = body;
@@ -94,5 +104,21 @@ public class FX : MonoBehaviour
 
         audioSource.pitch = Random.Range(1, 1.1f);
         audioSource.Play();
+    }
+
+    public void PlayRandomFootstepSound()
+    {
+        int i = Random.Range(0, footsteps.Length);
+        AudioSource audio = footstepsAudioObject.AddComponent<AudioSource>();
+        audio.clip = footsteps[i];
+        audio.volume = 0.3f;
+        audio.pitch = Random.Range(1, 1.1f);
+        audio.Play();
+        StartCoroutine(DestroyAudioSource(audio));
+    }
+    public IEnumerator DestroyAudioSource(AudioSource audioSource)
+    {
+        yield return new WaitForSeconds(5);
+        Destroy(audioSource);
     }
 }

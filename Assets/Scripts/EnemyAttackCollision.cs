@@ -107,6 +107,7 @@ public class EnemyAttackCollision : MonoBehaviour
 
         if (failedParry)
         {
+            enemy.fx.PlayBlockFX();
             FailedParrySFX();
         }
     }

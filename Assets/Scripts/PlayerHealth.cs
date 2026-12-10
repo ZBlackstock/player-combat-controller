@@ -6,6 +6,7 @@ public class PlayerHealth : MonoBehaviour
     [field: SerializeField] public int healthCurrent { get; private set; } = 100;
     [field: SerializeField] public bool recievedHit; // 1 frame check
     [SerializeField] private GameManager gameManager;
+    [SerializeField] private AudioSource audioSource;
     void Start()
     {
         healthCurrent = healthMax;
@@ -28,6 +29,7 @@ public class PlayerHealth : MonoBehaviour
 
     private void KillPlayer()
     {
+        audioSource.Play();
         PlayerController.Instance.isDead = true;
         PlayerController.Instance.animator.SetBool("death", true);
         PlayerController.Instance.playerFX.PlayDeathFX();

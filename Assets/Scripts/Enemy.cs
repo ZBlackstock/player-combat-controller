@@ -42,7 +42,7 @@ public class Enemy : MonoBehaviour
 
     public void RecieveHit(Vector3 contactPoint, int damage)
     {
-        if(isStaggered)
+        if (isStaggered)
         {
             return;
         }
@@ -67,6 +67,7 @@ public class Enemy : MonoBehaviour
         }
         else if (!isParried && (!enemyAttackCollision.isAttacking || enemyAttackCollision.isAttacking && enemyAttackCollision.ignorePlayerParries))
         {
+            fx.PlayBlockFX();
             playMaker.SendEvent("BlockAttack"); // this is getting called when enemy parried, hit, and finished staggering
             PlayerController.Instance.BlockHit(contactPoint, transform.position);
             PlayerController.Instance.playerAttackCollision.PlaySparksSlashFX(this);
