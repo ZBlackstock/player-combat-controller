@@ -12,8 +12,7 @@ public class FX : MonoBehaviour
     [SerializeField] private Material m_bodyDefault;
     [SerializeField] private Material m_jointsDefault;
     [SerializeField] private Material m_hit;
-    [SerializeField] private GameObject parryBurst;
-    [SerializeField] private Transform parryBurstSpawn;
+    [SerializeField] private ParticleSystem parryBurst;
   
     public void PlayHitFX_Burst(Vector3 contactPoint)
     {
@@ -58,7 +57,7 @@ public class FX : MonoBehaviour
 
     public void PlayParryFX()
     {
-        Instantiate(parryBurst, parryBurstSpawn.position, Quaternion.identity);
+        parryBurst.Play();
     }
 
     public void SetMaterial(Material body, Material joints)

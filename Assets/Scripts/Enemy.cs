@@ -277,6 +277,8 @@ public class Enemy : MonoBehaviour
     private void KillEnemy()
     {
         FX.PlayDeathFX();
-        Destroy(gameObject);
+        playMaker.SendEvent("Death");
+        rb.constraints = RigidbodyConstraints.FreezeAll;
+        FindFirstObjectByType<CameraLockOn>().enemyDead = true;
     }
 }

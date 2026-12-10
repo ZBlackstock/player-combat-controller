@@ -144,7 +144,7 @@ public class EnemyAttackCollision : MonoBehaviour
         }
 
         // Successful parry!
-        enemy.FX.PlayParryFX();
+       // enemy.FX.PlayParryFX();
         enemy.ParriedByPlayer();
         PlayerController.Instance.rb.linearVelocity = Vector3.zero;
     }

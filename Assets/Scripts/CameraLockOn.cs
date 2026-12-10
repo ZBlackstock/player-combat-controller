@@ -10,7 +10,8 @@ public class CameraLockOn : MonoBehaviour
     public Transform lockOnTarget;
     private Vector3 targetPoint;
     public bool isLockedOn { get; private set; }
-
+    public bool enemyDead;
+    
     // autodetect and pick lock on targets
 
     void Update()
@@ -35,7 +36,7 @@ public class CameraLockOn : MonoBehaviour
 
     private void LateUpdate()
     {
-        if (PlayerController.Instance.isDead)
+        if (PlayerController.Instance.isDead || enemyDead)
         {
             SetLockOn(false);
             return;
