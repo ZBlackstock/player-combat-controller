@@ -11,24 +11,27 @@ public class EnemyAttackCollision : MonoBehaviour
     public int attackDamage = 20;
     [SerializeField] private Enemy enemy;
     public bool isAttacking;
+    public bool canBlock;
     public bool ignorePlayerParries; // true after main body of attack is done, attacking in this period will end the attack animation and transition stright to a block
-
+    [SerializeField] private AudioClip parryFail0, parryFail1, parrySuccess;
+    [SerializeField] private AudioSource audioSource;
     // Allow player to parry if in attack animation and !ignoreparry
     public enum EnemyAttackType { Left, Right, Up, Down, None }
     public EnemyAttackType currentEnemyAttackType;
 
     private void Update()
     {
+        isAttacking = enemy.animator.GetBool("attackLeft") || enemy.animator.GetBool("attackRight")
+              || enemy.animator.GetBool("attackUp") || enemy.animator.GetBool("attackDown");
+        
         try
         {
-            isAttacking = enemy.animator.GetBool("attackLeft") || enemy.animator.GetBool("attackRight")
-                || enemy.animator.GetBool("attackUp") || enemy.animator.GetBool("attackDown");
-            enemy.animator.SetBool("isAttacking", isAttacking);
-
-            if (!isAttacking && !IsDisregardListEmpty())
+            if (enemy.playMaker.FsmVariables.GetFsmBool("ClearDisregardList").Value == true)
             {
                 ClearDisregardList();
+                enemy.playMaker.FsmVariables.GetFsmBool("ClearDisregardList").Value = false;
             }
+
         }
         catch
         {
@@ -91,16 +94,36 @@ public class EnemyAttackCollision : MonoBehaviour
         }
         else // Not parrying, deal damage
         {
-            PlayerRecieveHit();
+            PlayerRecieveHit(false);
         }
     }
 
-    private void PlayerRecieveHit()
+    private void PlayerRecieveHit(bool failedParry)
     {
         PlayerController.Instance.RecieveHit(firstContactPoint, attackDamage, transform.position);
         StopCoroutine(HandleHitConnect());
         StartCoroutine(HandleHitConnect());
         StartCoroutine(PlaySlashFX());
+
+        if (failedParry)
+        {
+            FailedParrySFX();
+        }
+    }
+
+    public void FailedParrySFX()
+    {
+        bool random = Random.value > 0.5f;
+        if (random)
+        {
+            audioSource.clip = parryFail0;
+        }
+        else
+        {
+            audioSource.clip = parryFail1;
+        }
+        audioSource.pitch = Random.Range(1f, 1.1f);
+        audioSource.Play();
     }
 
     private void HandlePlayerParryCollision(PlayerParryManager.ParryType playerParryType, EnemyAttackType enemyAttackType)
@@ -116,36 +139,39 @@ public class EnemyAttackCollision : MonoBehaviour
             case PlayerParryManager.ParryType.Left:
                 if (enemyAttackType != EnemyAttackType.Left)
                 {
-                    PlayerRecieveHit();
+                    PlayerRecieveHit(true);
                     return;
                 }
                 break;
             case PlayerParryManager.ParryType.Right:
                 if (enemyAttackType != EnemyAttackType.Right)
                 {
-                    PlayerRecieveHit();
+                    PlayerRecieveHit(true);
                     return;
                 }
                 break;
             case PlayerParryManager.ParryType.Up:
                 if (enemyAttackType != EnemyAttackType.Down)
                 {
-                    PlayerRecieveHit();
+                    PlayerRecieveHit(true);
                     return;
                 }
                 break;
             case PlayerParryManager.ParryType.Down:
                 if (enemyAttackType != EnemyAttackType.Up)
                 {
-                    PlayerRecieveHit();
+                    PlayerRecieveHit(true);
                     return;
                 }
                 break;
         }
 
         // Successful parry!
-       // enemy.FX.PlayParryFX();
+        print("Successful Parry");
         enemy.ParriedByPlayer();
+        audioSource.clip = parrySuccess;
+        audioSource.pitch = Random.Range(1f, 1.1f);
+        audioSource.Play();
         PlayerController.Instance.rb.linearVelocity = Vector3.zero;
     }
 
@@ -167,6 +193,7 @@ public class EnemyAttackCollision : MonoBehaviour
 
     public void ClearDisregardList()
     {
+        print("CLEARING");
         playersToDisregard = new List<PlayerController>();
     }
 

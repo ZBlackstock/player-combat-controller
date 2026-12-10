@@ -18,6 +18,7 @@ public class PlayerHealth : MonoBehaviour
 
     public void TakeDamage(int damage)
     {
+        PlayerController.Instance.playerFX.PlayHitSound();
         healthCurrent -= damage;
         if (healthCurrent <= 0)
         {

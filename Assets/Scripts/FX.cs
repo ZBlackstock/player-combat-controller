@@ -13,7 +13,11 @@ public class FX : MonoBehaviour
     [SerializeField] private Material m_jointsDefault;
     [SerializeField] private Material m_hit;
     [SerializeField] private ParticleSystem parryBurst;
-  
+    [SerializeField] private AudioClip hit0;
+    [SerializeField] private AudioClip hit1;
+    [SerializeField] private AudioClip hit2;
+    [SerializeField] private AudioSource audioSource;
+
     public void PlayHitFX_Burst(Vector3 contactPoint)
     {
         Instantiate(hitFX_Burst, contactPoint, Quaternion.identity);
@@ -28,7 +32,7 @@ public class FX : MonoBehaviour
         }
         catch
         {
-            
+
         }
     }
 
@@ -76,5 +80,19 @@ public class FX : MonoBehaviour
     {
         bodySMR.material = m_bodyDefault;
         jointsSMR.material = m_jointsDefault;
+    }
+
+    public void PlayHitSound()
+    {
+        int random = Random.Range(0, 3);
+        switch (random)
+        {
+            case 0: audioSource.clip = hit0; break;
+            case 1: audioSource.clip = hit1; break;
+            case 2: audioSource.clip = hit2; break;
+        }
+
+        audioSource.pitch = Random.Range(1, 1.1f);
+        audioSource.Play();
     }
 }

@@ -76,7 +76,6 @@ public class PlayerActions : MonoBehaviour
         else if (PlayerInputController.Instance.roll)
         {
             actionInputs[4].inputRememberTimer = actionInputRememberTime;
-            print("roll");
         }
     }
 

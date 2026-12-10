@@ -50,22 +50,25 @@ public class PlayerAttackCollision : MonoBehaviour
         {
             return;
         }
-        
+
         firstContactPoint = currentContactPoint;
-        if (enemy.RecieveHit(firstContactPoint, attackDamage)) // true = flesh hit. false = sparks
-        {
-            StartCoroutine(PlayHitSlashFX(enemy));
-        }
-        else
-        {
-            StartCoroutine(PlaySparksSlashFX(enemy));
-        }
+        enemy.RecieveHit(firstContactPoint, attackDamage);
     }
 
     private Coroutine handleHitConnect;
     private Coroutine handleParryConnect;
 
-    private IEnumerator PlayHitSlashFX(Enemy enemy)
+    public void PlayHitSlashFX(Enemy enemy)
+    {
+        StartCoroutine(PlayHitSlashFXSequence(enemy));
+    }
+
+    public void PlaySparksSlashFX(Enemy enemy)
+    {
+        StartCoroutine(PlaySparksSlashFXSequence(enemy));
+    }
+
+    private IEnumerator PlayHitSlashFXSequence(Enemy enemy)
     {
         yield return null;
         yield return null;
@@ -73,12 +76,13 @@ public class PlayerAttackCollision : MonoBehaviour
         enemy.PlayHitSlashFX(firstContactPoint, currentContactPoint);
     }
 
-    private IEnumerator PlaySparksSlashFX(Enemy enemy)
+    private IEnumerator PlaySparksSlashFXSequence(Enemy enemy)
     {
         yield return null;
         yield return null;
         yield return null;
-        enemy.PlaySparksSlashFX(firstContactPoint, currentContactPoint);
+        enemy.fx.PlaySwordSparks_Slash(firstContactPoint, currentContactPoint);
+        enemy.enemyAttackCollision.FailedParrySFX();
     }
 
     public void SuccessfulHitConnect()

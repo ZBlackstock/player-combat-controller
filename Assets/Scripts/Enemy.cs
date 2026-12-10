@@ -24,12 +24,13 @@ public class Enemy : MonoBehaviour
     [SerializeField] private float tooCloseRangeExtended;
     [SerializeField] private float distanceFromPlayer;
     [SerializeField] private float hoverTimer;
-    public FX FX;
+    public FX fx;
     public Animator animator;
     public AnimatorStateInfo animatorStateInfo { get; private set; }
     public AnimatorClipInfo[] animatorClipInfo { get; private set; }
     public bool isOpenToAttack;
     public EnemyAttackCollision enemyAttackCollision;
+    public AudioSource audioSource;
 
     private void Start()
     {
@@ -39,18 +40,19 @@ public class Enemy : MonoBehaviour
     private Coroutine staggerSequence;
     private Coroutine parriedSequence;
 
-    public bool RecieveHit(Vector3 contactPoint, int damage)
+    public void RecieveHit(Vector3 contactPoint, int damage)
     {
         if(isStaggered)
         {
-            return false;
+            return;
         }
 
         if (isOpenToAttack)
         {
             PlayerController.Instance.playerAttackCollision.SuccessfulHitConnect();
             TakeDamage(damage);
-            FX.PlayHitFX_Burst(contactPoint);
+            fx.PlayHitFX_Burst(contactPoint);
+            PlayerController.Instance.playerAttackCollision.PlayHitSlashFX(this);
             recievedHit = true;
             playMaker.SendEvent("RecieveHit");
             if (staggerSequence != null)
@@ -62,25 +64,18 @@ public class Enemy : MonoBehaviour
                 StopCoroutine(parriedSequence);
             }
             staggerSequence = StartCoroutine(StaggerSequence());
-            return true;
         }
         else if (!isParried && (!enemyAttackCollision.isAttacking || enemyAttackCollision.isAttacking && enemyAttackCollision.ignorePlayerParries))
         {
             playMaker.SendEvent("BlockAttack"); // this is getting called when enemy parried, hit, and finished staggering
             PlayerController.Instance.BlockHit(contactPoint, transform.position);
-            return false;
+            PlayerController.Instance.playerAttackCollision.PlaySparksSlashFX(this);
         }
-        return false;
     }
 
     public void PlayHitSlashFX(Vector3 contactPoint, Vector3 lookAt)
     {
-        FX.PlayHitFX_Slash(contactPoint, lookAt);
-    }
-
-    public void PlaySparksSlashFX(Vector3 contactPoint, Vector3 lookAt)
-    {
-        FX.PlaySwordSparks_Slash(contactPoint, lookAt);
+        fx.PlayHitFX_Slash(contactPoint, lookAt);
     }
 
     public void ParriedByPlayer()
@@ -112,7 +107,7 @@ public class Enemy : MonoBehaviour
         yield return new WaitUntil(() => !animator.IsInTransition(0));
 
         animator.speed = 0;
-        FX.SetMaterialHit();
+        fx.SetMaterialHit();
 
         float timer = 0;
         while (timer < staggerDuration)
@@ -122,7 +117,7 @@ public class Enemy : MonoBehaviour
         }
 
         animator.speed = 1;
-        FX.SetMaterialDefault();
+        fx.SetMaterialDefault();
         yield return new WaitUntil(() => animator.GetCurrentAnimatorStateInfo(0).normalizedTime >= 0.8f);
 
         isStaggered = false;
@@ -267,6 +262,7 @@ public class Enemy : MonoBehaviour
 
     public void TakeDamage(int damage)
     {
+        fx.PlayHitSound();
         healthCurrent -= damage;
         if (healthCurrent <= 0)
         {
@@ -276,9 +272,10 @@ public class Enemy : MonoBehaviour
 
     private void KillEnemy()
     {
-        FX.PlayDeathFX();
+        fx.PlayDeathFX();
         playMaker.SendEvent("Death");
         rb.constraints = RigidbodyConstraints.FreezeAll;
         FindFirstObjectByType<CameraLockOn>().enemyDead = true;
+        audioSource.Play();
     }
 }
