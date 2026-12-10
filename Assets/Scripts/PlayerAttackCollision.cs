@@ -8,6 +8,7 @@ public class PlayerAttackCollision : MonoBehaviour
     private Vector3 firstContactPoint; // initial collision point with enemy
     private Vector3 currentContactPoint; // current collision point with enemy
     [SerializeField] private float hitConnectDuration; // should be same as enemy stagger duration
+    [SerializeField] private float parryConnectDuration; // should be same as enemy stagger duration
     public int attackDamage = 2;
 
     private void OnTriggerEnter(Collider col)
@@ -49,7 +50,7 @@ public class PlayerAttackCollision : MonoBehaviour
         {
             return;
         }
-        print("CONTACT");
+        
         firstContactPoint = currentContactPoint;
         if (enemy.RecieveHit(firstContactPoint, attackDamage)) // true = flesh hit. false = sparks
         {
@@ -62,6 +63,7 @@ public class PlayerAttackCollision : MonoBehaviour
     }
 
     private Coroutine handleHitConnect;
+    private Coroutine handleParryConnect;
 
     private IEnumerator PlayHitSlashFX(Enemy enemy)
     {
@@ -88,6 +90,15 @@ public class PlayerAttackCollision : MonoBehaviour
         handleHitConnect = StartCoroutine(HandleSuccessfulHitConnect());
     }
 
+    public void SuccessfulParryConnect()
+    {
+        if (handleParryConnect != null)
+        {
+            StopCoroutine(handleParryConnect);
+        }
+        handleParryConnect = StartCoroutine(HandleSuccessfulParryConnect());
+    }
+
     private IEnumerator HandleSuccessfulHitConnect()
     {
         PlayerController.Instance.animator.speed = 0;
@@ -100,6 +111,21 @@ public class PlayerAttackCollision : MonoBehaviour
         PlayerController.Instance.animator.speed = 1;
 
         // handle IK
+    }
+
+    private IEnumerator HandleSuccessfulParryConnect()
+    {
+        PlayerController.Instance.rb.constraints = RigidbodyConstraints.FreezeAll;
+        PlayerController.Instance.playerFX.PlayParryFX();
+        PlayerController.Instance.animator.speed = 0;
+        float timer = 0;
+        while (timer < parryConnectDuration)
+        {
+            timer += Time.deltaTime;
+            yield return null;
+        }
+        PlayerController.Instance.animator.speed = 1;
+        PlayerController.Instance.rb.constraints = RigidbodyConstraints.None | RigidbodyConstraints.FreezeRotationX | RigidbodyConstraints.FreezeRotationZ;
     }
 
     ////////////////////////////////////////////////////////////

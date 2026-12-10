@@ -92,6 +92,7 @@ public class Enemy : MonoBehaviour
             StopCoroutine(parriedSequence);
         }
         parriedSequence = StartCoroutine(ParriedSequence());
+        PlayerController.Instance.playerAttackCollision.SuccessfulParryConnect();
     }
 
     public IEnumerator StaggerSequence()
